@@ -1,0 +1,89 @@
+# ==========================================
+# A3 Person Re-ID - Git Ignore
+# ==========================================
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# Testing and linting
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter / Google Colab
+.ipynb_checkpoints/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+*.pem
+*.key
+
+# Private dataset and annotations
+/data/*
+!/data/.gitkeep
+
+# Model weights
+/models/*
+!/models/.gitkeep
+
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.safetensors
+*.torchscript
+
+# Videos and archives
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.zip
+*.tar
+*.tar.gz
+
+# Generated experiment results
+/results/*
+!/results/.gitkeep
+
+# Ultralytics generated files
+runs/
+wandb/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+.cache/
+tmp/
+
+# Local configuration overrides
+configs/local.yaml
+configs/local.yml
