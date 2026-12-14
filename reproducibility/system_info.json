@@ -1,0 +1,29 @@
+{
+    "os": "Linux 6.6.159+ (Linux-6.6.159+-x86_64-with-glibc2.39)",
+    "machine": "x86_64",
+    "macos_version": null,
+    "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_cores_physical": 1,
+    "cpu_cores_logical": 2,
+    "ram_gb": 12.67,
+    "gpu": {
+        "name": "Tesla T4",
+        "memory_gb": 14.56,
+        "cuda_version": "13.0",
+        "cudnn_version": 92900,
+        "driver_version": "580.82.07"
+    },
+    "python": "3.13.18",
+    "packages": {
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "ultralytics": "8.4.231",
+        "opencv-python": "5.1.0.95",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "onnxruntime": null,
+        "lap": "0.5.14",
+        "onnx": "1.23.2",
+        "onnxruntime-gpu": "1.32.0"
+    }
+}

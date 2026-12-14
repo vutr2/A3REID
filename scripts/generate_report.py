@@ -1,4 +1,5 @@
 import argparse
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -14,9 +15,10 @@ import numpy as np
 
 from src.failure_analysis import intersection_over_area
 from src.mot_io import group_by_frame, read_mot
-from src.utils import load_json, now_iso
+from src.utils import history_stamp, load_json, move_to_history
 
 RESULTS = PROJECT_ROOT / "results"
+STAMP = history_stamp()
 
 
 def read_if_exists(path: Path) -> dict | list | None:
@@ -155,57 +157,76 @@ def plot_causes(rows: list[dict], output_path: Path) -> None:
     plt.close(fig)
 
 
-def copy_failure_images(rows: list[dict], output_dir: Path, per_run: int) -> list[str]:
-    shutil.rmtree(output_dir, ignore_errors=True)
-    copied = []
-
-    for row in rows:
-        for name in row.get("images", [])[:per_run]:
-            source = row["run_dir"] / "failures" / name
-            target = output_dir / f"{row['name']}_{row['video']}_{name}"
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(source, target)
-            copied.append(target.relative_to(PROJECT_ROOT / "docs").as_posix())
-
-    return copied
+def default_tag() -> str:
+    # e.g. "tesla_t4" / "apple_m5": the hardware the final runs were made on
+    for run_path in sorted((RESULTS / "improved").glob("*/run.json")):
+        name = load_json(run_path)["system"]["gpu"]["name"]
+        words = re.sub(r"[^a-z0-9 ]", " ", name.lower()).split()
+        return "_".join(words[:2]) or "local"
+    return "local"
 
 
-def export_artifacts(output_dir: Path) -> int:
-    # results/ is not committed (large, regenerable); keep the small raw files that back every number in the report
+def save_figure_keeping_history(figure_function, rows: list[dict], path: Path, title: str | None = None) -> None:
+    # Draw into a temporary file, keep the old figure in history/ if the new one differs
+    temporary = path.with_suffix(".new.png")
+    temporary.parent.mkdir(parents=True, exist_ok=True)
+    figure_function(rows, temporary, title) if title else figure_function(rows, temporary)
+
+    if path.is_file() and path.read_bytes() == temporary.read_bytes():
+        temporary.unlink()
+        return
+    move_to_history(path, path.parent / "history" / STAMP)
+    temporary.replace(path)
+
+
+def export_artifacts(output_dir: Path) -> dict:
+    # results/ is not committed (large, regenerable, private tracks); copy the small raw files that back every
+    # number in the report. Nothing is ever deleted: identical files are skipped, a differing file is moved
+    # to <output_dir>/history/<timestamp>/ before the new one is written.
     patterns = ["**/run.json", "**/config.yaml", "**/tracker.yaml", "**/failures.json", "**/evaluation.json",
-                "**/summary.json", "**/summary.csv", "**/benchmark.json", "**/*.md", "**/*.txt", "**/*.log",
-                "reid_evaluation.json", "dataset_analysis/*.json"]
-    skip = {"tracks.txt"}
-    shutil.rmtree(output_dir, ignore_errors=True)
-    count = 0
+                "**/summary.json", "**/summary.csv", "**/benchmark.json", "**/*.md", "**/*.log",
+                "**/metrics_crosscheck.json", "**/reproduction_check.json", "**/annotation_bias.json", "reid_evaluation.json",
+                "dataset_analysis/*.json", "dataset_analysis/*.txt"]
+    counts = {"copied": 0, "unchanged": 0, "replaced_kept_in_history": 0}
 
     for pattern in patterns:
-        for source in RESULTS.glob(pattern):
-            if source.name in skip or not source.is_file():
+        for source in sorted(RESULTS.glob(pattern)):
+            # never export images, raw tracks, or internal audit notes kept outside the repository
+            if (not source.is_file() or source.suffix == ".jpg" or source.name in {"tracks.txt", "FINAL_AUDIT.md"}
+                    or "report_history" in source.parts):
                 continue
             target = output_dir / source.relative_to(RESULTS)
-            if target.exists():
-                continue
+
+            if target.is_file():
+                if target.read_bytes() == source.read_bytes():
+                    counts["unchanged"] += 1
+                    continue
+                history = output_dir / "history" / STAMP / source.relative_to(RESULTS).parent
+                move_to_history(target, history)
+                counts["replaced_kept_in_history"] += 1
+            else:
+                counts["copied"] += 1
+
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(source, target)
-            count += 1
-    return count
+            shutil.copy2(source, target)
+    return counts
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Build tables and figures for docs/report.md")
-    parser.add_argument("--assets-dir", type=Path, default=PROJECT_ROOT / "docs" / "assets")
-    parser.add_argument("--images-per-run", type=int, default=3)
+    parser = argparse.ArgumentParser(description="Build tables and figures for the report (never deletes anything)")
+    parser.add_argument("--tag", default=None, help="name of this result set, e.g. colab_t4 (default: GPU name)")
     args = parser.parse_args()
 
-    sections = [f"# Kết quả đo (tự sinh bởi `scripts/generate_report.py`, {now_iso()})", ""]
+    tag = args.tag or default_tag()
+    args.assets_dir = PROJECT_ROOT / "docs" / "assets" / tag
+    sections = [f"# Measured results – `{tag}` (generated by `scripts/generate_report.py` from `results/`)", ""]
 
     # 1. Data
     dataset = read_if_exists(RESULTS / "dataset_analysis" / "dataset_summary.json")
     if dataset:
-        sections += ["## Dữ liệu", markdown_table(dataset["videos"], [
+        sections += ["## Data", markdown_table(dataset["videos"], [
             ("filename", "video"), ("width", "W"), ("height", "H"), ("fps", "FPS"),
-            ("frame_count", "frames"), ("duration_sec", "giây"), ("size_mb", "MB"),
+            ("frame_count", "frames"), ("duration_sec", "seconds"), ("size_mb", "MB"),
         ]), ""]
 
     # Same detector (YOLO26s, 1280 px) for both videos: improved run if it exists, else ablation e2
@@ -218,10 +239,10 @@ def main():
                 scene_rows.append(row)
                 break
     if scene_rows:
-        sections += ["### Đặc điểm cảnh (box YOLO26s 1280 px sau tracking)", markdown_table(scene_rows, [
-            ("video", "video"), ("source", "nguồn"), ("people_per_frame_mean", "người/frame (TB)"), ("people_per_frame_max", "max"),
-            ("height_px_p10", "cao p10 (px)"), ("height_px_median", "cao median"), ("height_px_p90", "cao p90"),
-            ("share_below_50px", "tỉ lệ < 50 px"), ("share_occluded_30", "tỉ lệ bị che ≥ 30 %"),
+        sections += ["### Scene statistics (YOLO26s 1280 px boxes after tracking)", markdown_table(scene_rows, [
+            ("video", "video"), ("source", "source"), ("people_per_frame_mean", "people/frame (mean)"), ("people_per_frame_max", "max"),
+            ("height_px_p10", "height p10 (px)"), ("height_px_median", "height median"), ("height_px_p90", "height p90"),
+            ("share_below_50px", "share < 50 px"), ("share_occluded_30", "share occluded ≥ 30 %"),
         ]), ""]
 
     # 2. Detector comparison
@@ -229,23 +250,23 @@ def main():
     if detectors:
         columns = [("video", "video"), ("detector", "detector"), ("latency_ms_mean", "ms/frame"),
                    ("boxes_per_frame@0.1", "box/frame @0.1"), ("boxes_per_frame@0.25", "box/frame @0.25"),
-                   ("boxes_per_frame@0.5", "box/frame @0.5"), ("box_height_px_median@0.25", "chiều cao box (px)")]
+                   ("boxes_per_frame@0.5", "box/frame @0.5"), ("box_height_px_median@0.25", "box height (px)")]
         if any("precision@0.25" in row for row in detectors["rows"]):
             columns += [("precision@0.25", "P @0.25"), ("recall@0.25", "R @0.25")]
         sections += [f"## So sánh detector ({detectors['device']})", markdown_table(detectors["rows"], columns), ""]
 
     # 3. Ablation, tuning, baseline vs improved
-    columns = [("name", "cấu hình"), ("video", "video"), ("ids", "số ID"), ("ids_per_min", "ID/phút"),
-               ("proxy_switches_per_min", "ID switch ước tính/phút"), ("track_sec_median", "độ dài track (s, median)"),
+    columns = [("name", "config"), ("video", "video"), ("ids", "IDs"), ("ids_per_min", "IDs/min"),
+               ("proxy_switches_per_min", "proxy ID switches/min"), ("track_sec_median", "track length (s, median)"),
                ("boxes_per_frame", "box/frame"), ("fps", "FPS*")]
-    gt_columns = [("idf1", "IDF1"), ("mota", "MOTA"), ("idsw", "IDSW"), ("idsw_per_min", "IDSW/phút"),
-                  ("precision", "P"), ("recall", "R"), ("gt_ids", "ID GT"), ("pred_ids", "ID dự đoán")]
+    gt_columns = [("idf1", "IDF1"), ("mota", "MOTA"), ("idsw", "IDSW"), ("idsw_per_min", "IDSW/min"),
+                  ("precision", "P"), ("recall", "R"), ("gt_ids", "GT IDs"), ("pred_ids", "predicted IDs")]
 
-    for folder, title in [("experiments", "Ablation (cộng dồn)"), ("tuning", "Tinh chỉnh tracker trên cctv3 (dev)")]:
+    for folder, title in [("experiments", "Ablation (cumulative)"), ("tuning", "Tracker tuning on cctv3 (dev)")]:
         rows = collect_runs(RESULTS / folder) if (RESULTS / folder).is_dir() else []
         if rows:
-            plot_ablation(rows, args.assets_dir / f"{folder}.png", title)
-            sections += [f"## {title}", f"![{folder}](assets/{folder}.png)", "",
+            save_figure_keeping_history(plot_ablation, rows, args.assets_dir / f"{folder}.png", title)
+            sections += [f"## {title}", f"![{folder}](assets/{tag}/{folder}.png)", "",
                          markdown_table(rows, columns + (gt_columns if any("idf1" in r for r in rows) else [])), ""]
 
     final_rows = []
@@ -254,21 +275,23 @@ def main():
             final_rows += collect_runs(RESULTS / config)
 
     if final_rows:
-        plot_causes(final_rows, args.assets_dir / "failure_causes.png")
-        images = copy_failure_images(final_rows, args.assets_dir / "failures", args.images_per_run)
+        save_figure_keeping_history(plot_causes, final_rows, args.assets_dir / "failure_causes.png")
         has_gt = any("idf1" in r for r in final_rows)
-        sections += ["## Baseline, Improved, Improved+ReID (toàn bộ video, cấu hình đã đóng băng)", markdown_table(final_rows, columns + (gt_columns if has_gt else [])), "",
-                     "### Nguyên nhân ID switch", "![causes](assets/failure_causes.png)", "",
+        # Person crops stay in results/ (git-ignored, private CCTV data); only their local paths are listed
+        images = [f"`results/{r['name']}/{r['video']}/failures/{name}`" for r in final_rows for name in r.get("images", [])[:3]]
+        sections += ["## Baseline, Improved, Improved+ReID (whole videos, frozen configurations)", markdown_table(final_rows, columns + (gt_columns if has_gt else [])), "",
+                     "### ID-switch causes", f"![causes](assets/{tag}/failure_causes.png)", "",
                      markdown_table([{"name": r["name"], "video": r["video"], **r.get("causes", {})} for r in final_rows],
-                                    [("name", "cấu hình"), ("video", "video")] + [(c, c) for c in final_rows[0].get("causes", {})]),
-                     "", "### Ảnh ID switch", *[f"![{Path(i).stem}]({i})" for i in images], ""]
+                                    [("name", "config"), ("video", "video")] + [(c, c) for c in final_rows[0].get("causes", {})]),
+                     "", "### ID-switch images (kept locally only, not committed: private CCTV data)",
+                     *[f"- {i}" for i in images], ""]
 
     # 4. ReID metrics (only with ground truth)
     reid = read_if_exists(RESULTS / "reid_evaluation.json")
     if reid:
-        sections += ["## ReID (Rank-1 / mAP trên crop GT)", markdown_table(reid, [
+        sections += ["## ReID (Rank-1 / mAP on GT crops)", markdown_table(reid, [
             ("video", "video"), ("model", "model"), ("rank1", "Rank-1"), ("rank5", "Rank-5"), ("mAP", "mAP"),
-            ("num_crops", "crops"), ("num_identities", "người")]), ""]
+            ("num_crops", "crops"), ("num_identities", "people")]), ""]
 
     # 5. Benchmark
     benchmark = read_if_exists(RESULTS / "benchmarks" / "benchmark.json")
@@ -288,33 +311,37 @@ def main():
             })
         system = benchmark["system"]
         sections += [
-            "## Hiệu năng", f"Máy đo: {system['machine']} – {system['cpu']} ({system['cpu_cores_physical']} nhân), "
+            "## Performance", f"Machine: {system['machine']} – {system['cpu']} ({system['cpu_cores_physical']} physical cores), "
             f"RAM {system['ram_gb']} GB, GPU {system['gpu']['name']}, {system['os']}, Python {system['python']}, "
             f"torch {system['packages']['torch']}, ultralytics {system['packages']['ultralytics']}, "
             f"onnxruntime {system['packages']['onnxruntime']}. "
-            f"{benchmark['results'][0]['frames_per_run']} frame/lần × {benchmark['results'][0]['repeats']} lần, bỏ 20 frame warm-up.",
+            f"{benchmark['results'][0]['frames_per_run']} frames per run × {benchmark['results'][0]['repeats']} runs, 20 warm-up frames excluded.",
             "", markdown_table(rows, [
-                ("config", "cấu hình"), ("video", "video"), ("fps", "FPS"), ("total_ms", "ms/frame"),
+                ("config", "config"), ("video", "video"), ("fps", "FPS"), ("total_ms", "ms/frame"),
                 ("inference_ms", "YOLO ms"), ("tracking_ms", "tracker+ReID ms"), ("p95", "p95 ms"),
                 ("cpu", "CPU %"), ("gpu", "GPU %"), ("rss", "RAM MB"), ("torch_mem", "GPU mem (process) MB"),
-                ("gpu_mem", "GPU mem (toàn hệ thống) MB")]),
-            "", "CPU % tính trên 1 nhân (100 % = 1 nhân). GPU % và GPU mem toàn hệ thống: `ioreg` (Apple) hoặc NVML "
-            "(NVIDIA). GPU mem (process): bộ nhớ allocator của PyTorch (MPS driver / CUDA max allocated). "
-            "Trên Apple Silicon, GPU dùng chung RAM với CPU.", ""]
+                ("gpu_mem", "GPU mem (system-wide) MB")]),
+            "", "CPU % is per core (100 % = 1 core). GPU % and system-wide GPU memory: `ioreg` (Apple) or NVML "
+            "(NVIDIA). GPU mem (process): PyTorch allocator memory (MPS driver / CUDA max allocated). "
+            "On Apple Silicon the GPU shares RAM with the CPU.", ""]
 
     if benchmark:
-        sections += ["*FPS trong bảng ablation / tuning chỉ để tham khảo (các thí nghiệm chạy song song); "
-                     "số đo hiệu năng chính thức là bảng Hiệu năng.*", ""]
+        sections += ["*FPS in the ablation / tuning / whole-video tables is indicative only (single runs; ablation and tuning "
+                     "jobs ran in parallel); the official performance figures are in the Performance table.*", ""]
     else:
-        sections += ["*FPS\*: một lần chạy cho mỗi dòng. Ablation / tuning chạy song song với nhau nên FPS bị ảnh hưởng; "
-                     "baseline / improved chạy tuần tự nhưng chỉ 1 lần. Chưa chạy benchmark chuẩn "
-                     "(`scripts/run_benchmark.py`, 3 lần lặp).*", ""]
+        sections += ["*FPS\\*: one run per row. Ablation / tuning jobs ran in parallel, which affects FPS; "
+                     "baseline / improved ran sequentially but only once. No standard benchmark has been run yet "
+                     "(`scripts/run_benchmark.py`, 3 repetitions).*", ""]
 
-    copied = export_artifacts(PROJECT_ROOT / "docs" / "artifacts")
-    print(f"Copied {copied} raw result files to docs/artifacts (tracks.txt excluded, regenerate with the scripts)")
+    counts = export_artifacts(PROJECT_ROOT / "docs" / "artifacts" / tag)
+    print(f"docs/artifacts/{tag}: {counts} (tracks.txt and images are never exported)")
 
-    output_path = PROJECT_ROOT / "docs" / "results.md"
-    output_path.write_text("\n".join(sections), encoding="utf-8")
+    output_path = PROJECT_ROOT / "docs" / f"results_{tag}.md"
+    text = "\n".join(sections)
+    if not output_path.is_file() or output_path.read_text(encoding="utf-8") != text:
+        # older generated tables are kept locally (results/ is not committed), never deleted
+        move_to_history(output_path, RESULTS / "report_history" / STAMP)
+        output_path.write_text(text, encoding="utf-8")
     print(f"Saved: {output_path} and figures in {args.assets_dir}")
 
 

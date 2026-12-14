@@ -1,0 +1,130 @@
+ M docs/artifacts/baseline/cctv3/failures.json
+ M docs/artifacts/baseline/cctv3/run.json
+ M docs/artifacts/baseline/square/failures.json
+ M docs/artifacts/baseline/square/run.json
+ D docs/artifacts/dataset_analysis/cctv3_analysis.json
+ D docs/artifacts/dataset_analysis/dataset_summary.json
+ D docs/artifacts/dataset_analysis/square_analysis.json
+ D docs/artifacts/dataset_analysis/square_decode_error_frames.txt
+ D docs/artifacts/dev_trials/README.md
+ D docs/artifacts/dev_trials/benchmark_smoke/benchmark.json
+ D docs/artifacts/dev_trials/compare_detectors_smoke/summary.json
+ D docs/artifacts/dev_trials/early_e0_e4_cctv3/e0_baseline/cctv3/config.yaml
+ D docs/artifacts/dev_trials/early_e0_e4_cctv3/e0_baseline/cctv3/run.json
+ D docs/artifacts/dev_trials/early_e0_e4_cctv3/e0_baseline/cctv3/tracker.yaml
+ D docs/artifacts/dev_trials/early_e0_e4_cctv3/e4_botsort_reid/cctv3/config.yaml
+ D docs/artifacts/dev_trials/early_e0_e4_cctv3/e4_botsort_reid/cctv3/run.json
+ D docs/artifacts/dev_trials/early_e0_e4_cctv3/e4_botsort_reid/cctv3/tracker.yaml
+ D docs/artifacts/dev_trials/early_e0_e4_cctv3/summary.csv
+ D docs/artifacts/dev_trials/early_e0_e4_cctv3/summary.json
+ D docs/artifacts/dev_trials/smoke_60_frames/cctv3/config.yaml
+ D docs/artifacts/dev_trials/smoke_60_frames/cctv3/run.json
+ D docs/artifacts/dev_trials/smoke_60_frames/cctv3/tracker.yaml
+ D docs/artifacts/experiments/INTEGRITY_NOTE.md
+ D docs/artifacts/experiments/e0_baseline/cctv3/config.yaml
+ D docs/artifacts/experiments/e0_baseline/cctv3/failures.json
+ D docs/artifacts/experiments/e0_baseline/cctv3/run.json
+ D docs/artifacts/experiments/e0_baseline/cctv3/tracker.yaml
+ D docs/artifacts/experiments/e0_baseline/square/config.yaml
+ D docs/artifacts/experiments/e0_baseline/square/failures.json
+ D docs/artifacts/experiments/e0_baseline/square/run.json
+ D docs/artifacts/experiments/e0_baseline/square/tracker.yaml
+ D docs/artifacts/experiments/e1_detector_s/cctv3/config.yaml
+ D docs/artifacts/experiments/e1_detector_s/cctv3/failures.json
+ D docs/artifacts/experiments/e1_detector_s/cctv3/run.json
+ D docs/artifacts/experiments/e1_detector_s/cctv3/tracker.yaml
+ D docs/artifacts/experiments/e1_detector_s/square/config.yaml
+ D docs/artifacts/experiments/e1_detector_s/square/failures.json
+ D docs/artifacts/experiments/e1_detector_s/square/run.json
+ D docs/artifacts/experiments/e1_detector_s/square/tracker.yaml
+ D docs/artifacts/experiments/e2_imgsz_1280/cctv3/config.yaml
+ D docs/artifacts/experiments/e2_imgsz_1280/cctv3/failures.json
+ D docs/artifacts/experiments/e2_imgsz_1280/cctv3/run.json
+ D docs/artifacts/experiments/e2_imgsz_1280/cctv3/tracker.yaml
+ D docs/artifacts/experiments/e2_imgsz_1280/square/config.yaml
+ D docs/artifacts/experiments/e2_imgsz_1280/square/failures.json
+ D docs/artifacts/experiments/e2_imgsz_1280/square/run.json
+ D docs/artifacts/experiments/e2_imgsz_1280/square/tracker.yaml
+ D docs/artifacts/experiments/e3_botsort/cctv3/config.yaml
+ D docs/artifacts/experiments/e3_botsort/cctv3/failures.json
+ D docs/artifacts/experiments/e3_botsort/cctv3/run.json
+ D docs/artifacts/experiments/e3_botsort/cctv3/tracker.yaml
+ D docs/artifacts/experiments/e3_botsort/square/config.yaml
+ D docs/artifacts/experiments/e3_botsort/square/failures.json
+ D docs/artifacts/experiments/e3_botsort/square/run.json
+ D docs/artifacts/experiments/e3_botsort/square/tracker.yaml
+ D docs/artifacts/experiments/e4_botsort_reid/cctv3/config.yaml
+ D docs/artifacts/experiments/e4_botsort_reid/cctv3/failures.json
+ D docs/artifacts/experiments/e4_botsort_reid/cctv3/run.json
+ D docs/artifacts/experiments/e4_botsort_reid/cctv3/tracker.yaml
+ D docs/artifacts/experiments/e4_botsort_reid/square/config.yaml
+ D docs/artifacts/experiments/e4_botsort_reid/square/tracker.yaml
+ D docs/artifacts/experiments/run_log.txt
+ M docs/artifacts/improved/cctv3/failures.json
+ M docs/artifacts/improved/cctv3/run.json
+ D docs/artifacts/logs/reid_provider_microbench.txt
+ D docs/artifacts/tuning/SELECTION.md
+ D docs/artifacts/tuning/run_log.txt
+ D docs/artifacts/tuning/run_log_2.txt
+ D docs/artifacts/tuning/summary.csv
+ D docs/artifacts/tuning/summary.json
+ D docs/artifacts/tuning/t0_reid_default/cctv3/config.yaml
+ D docs/artifacts/tuning/t0_reid_default/cctv3/failures.json
+ D docs/artifacts/tuning/t0_reid_default/cctv3/run.json
+ D docs/artifacts/tuning/t0_reid_default/cctv3/tracker.yaml
+ D docs/artifacts/tuning/t1_proximity_02/cctv3/config.yaml
+ D docs/artifacts/tuning/t1_proximity_02/cctv3/failures.json
+ D docs/artifacts/tuning/t1_proximity_02/cctv3/run.json
+ D docs/artifacts/tuning/t1_proximity_02/cctv3/tracker.yaml
+ D docs/artifacts/tuning/t2_proximity_02_buffer_90/cctv3/config.yaml
+ D docs/artifacts/tuning/t2_proximity_02_buffer_90/cctv3/failures.json
+ D docs/artifacts/tuning/t2_proximity_02_buffer_90/cctv3/run.json
+ D docs/artifacts/tuning/t2_proximity_02_buffer_90/cctv3/tracker.yaml
+ D docs/artifacts/tuning/t3_new_track_05/cctv3/config.yaml
+ D docs/artifacts/tuning/t3_new_track_05/cctv3/failures.json
+ D docs/artifacts/tuning/t3_new_track_05/cctv3/run.json
+ D docs/artifacts/tuning/t3_new_track_05/cctv3/tracker.yaml
+ D docs/artifacts/tuning/t4_bytetrack_same_params/cctv3/config.yaml
+ D docs/artifacts/tuning/t4_bytetrack_same_params/cctv3/failures.json
+ D docs/artifacts/tuning/t4_bytetrack_same_params/cctv3/run.json
+ D docs/artifacts/tuning/t4_bytetrack_same_params/cctv3/tracker.yaml
+ D docs/artifacts/tuning/t5_botsort_no_reid/cctv3/config.yaml
+ D docs/artifacts/tuning/t5_botsort_no_reid/cctv3/failures.json
+ D docs/artifacts/tuning/t5_botsort_no_reid/cctv3/run.json
+ D docs/artifacts/tuning/t5_botsort_no_reid/cctv3/tracker.yaml
+ D docs/artifacts/tuning/t6_reid_strict/cctv3/config.yaml
+ D docs/artifacts/tuning/t6_reid_strict/cctv3/failures.json
+ D docs/artifacts/tuning/t6_reid_strict/cctv3/run.json
+ D docs/artifacts/tuning/t6_reid_strict/cctv3/tracker.yaml
+ M docs/assets/failure_causes.png
+ D docs/assets/failures/baseline_cctv3_00_weak_detection_f50_id21to25.jpg
+ D docs/assets/failures/baseline_cctv3_01_occlusion_f139_id23to129.jpg
+ D docs/assets/failures/baseline_cctv3_02_occlusion_f205_id160to197.jpg
+ D docs/assets/failures/baseline_square_00_occlusion_f40_id4to98.jpg
+ D docs/assets/failures/baseline_square_01_small_target_f413_id391to670.jpg
+ D docs/assets/failures/baseline_square_02_small_target_f963_id1574to1591.jpg
+ D docs/assets/failures/improved_cctv3_00_occlusion_f82_id7to21.jpg
+ D docs/assets/failures/improved_cctv3_01_occlusion_f94_id16to24.jpg
+ D docs/assets/failures/improved_cctv3_02_occlusion_f122_id6to29.jpg
+ M models/manifest.json
+?? docs/artifacts/baseline/cctv3/evaluation.json
+?? docs/artifacts/baseline/square/evaluation.json
+?? docs/artifacts/benchmarks/
+?? docs/artifacts/improved/cctv3/evaluation.json
+?? docs/artifacts/improved/square/evaluation.json
+?? docs/artifacts/improved/square/failures.json
+?? docs/artifacts/improved/square/run.json
+?? docs/artifacts/reid_evaluation.json
+?? docs/assets/failures/baseline_cctv3_00_occlusion_f48_id4to17.jpg
+?? docs/assets/failures/baseline_cctv3_01_weak_detection_f73_id32to10.jpg
+?? docs/assets/failures/baseline_cctv3_02_occlusion_f122_id85to96.jpg
+?? docs/assets/failures/baseline_square_00_small_target_f10_id4to19.jpg
+?? docs/assets/failures/baseline_square_01_occlusion_f76_id134to5.jpg
+?? docs/assets/failures/baseline_square_02_small_target_f126_id153to222.jpg
+?? docs/assets/failures/improved_cctv3_00_occlusion_f114_id8to19.jpg
+?? docs/assets/failures/improved_cctv3_01_occlusion_f161_id19to32.jpg
+?? docs/assets/failures/improved_cctv3_02_appearance_or_motion_change_f175_id32to35.jpg
+?? docs/assets/failures/improved_square_00_small_target_f182_id69to18.jpg
+?? docs/assets/failures/improved_square_01_occlusion_f183_id18to69.jpg
+?? docs/assets/failures/improved_square_02_occlusion_f191_id69to18.jpg
+?? docs/results.md

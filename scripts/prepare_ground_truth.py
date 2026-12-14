@@ -77,7 +77,7 @@ def main():
         "source": f"CVAT MOT 1.1 export ({args.export.name}), pre-annotated by config '{segment['config']}' "
                   f"and corrected by hand",
         "annotator": args.annotator,
-        "rules": "docs/annotation_guide.md",
+        "rules": "docs/report.md (Appendix A - Ground truth and evaluation criteria)",
         "gt_sha256": compute_sha256(gt_path),
         "num_boxes": len(lines),
         "created_at": now_iso(),

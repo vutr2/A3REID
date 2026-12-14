@@ -88,3 +88,13 @@ tmp/
 # Local configuration overrides
 configs/local.yaml
 configs/local.yml
+/verified_annotations/
+
+# Private CCTV data - never commit footage, frames, person crops or annotations
+# (videos/archives are already ignored above; data/ holds GT and pre-annotations)
+docs/assets/failures/
+**/failures/*.jpg
+**/history/**/*.jpg
+*.jpg
+!docs/assets/*.png
+docs/demo/

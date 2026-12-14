@@ -17,7 +17,7 @@ from src.utils import compute_sha256, now_iso, save_json
 from src.video import get_video_metadata, iter_frame
 
 # Pre-annotations = tracker output converted to CVAT "MOT 1.1" format. A human then corrects every box and
-# every ID in CVAT; they are NOT ground truth until corrected (see docs/annotation_guide.md).
+# every ID in CVAT; they are NOT ground truth until corrected (see docs/report.md, section Ground truth).
 
 
 def export_images(video_path: Path, start_frame: int, end_frame: int, images_dir: Path) -> int:

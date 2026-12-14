@@ -1,0 +1,34 @@
+# Linux + NVIDIA CUDA 13.0 environment of the official experiment (Google Colab, Tesla T4, driver 580.82.07,
+# Python 3.13.18), taken from reproducibility/requirements-colab-freeze.txt (full 727-package freeze) and
+# reproducibility/system_info.json. Pins only what the pipeline imports, plus the CUDA wheels of torch.
+#
+#   python3.13 -m venv .venv && . .venv/bin/activate
+#   pip install -r requirements-linux-cuda.txt
+#
+# On Colab torch/torchvision are preinstalled; notebooks/colab_reproduction.ipynb checks their versions
+# instead of reinstalling them (reinstalling CUDA torch on Colab takes minutes and is not needed when equal).
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+ultralytics==8.4.231
+ultralytics-thop==2.2.5
+opencv-python==5.1.0.95
+numpy==2.4.6
+scipy==1.16.3
+lap==0.5.14
+onnx==1.23.2
+onnxruntime-gpu==1.32.0
+PyYAML==6.0.4
+psutil==5.9.5
+nvidia-ml-py==13.615.71
+matplotlib==3.10.0
+pillow==13.0.0
+polars==1.35.2
+requests==2.34.2
+pytest==9.2.0
+
+# Tests only (cross-check of src/evaluation.py); was NOT installed in the official Colab run,
+# so the motmetrics tests were skipped there.
+motmetrics==1.4.0
+pandas==2.2.3

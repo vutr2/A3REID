@@ -1,5 +1,4 @@
 import argparse
-import shutil
 import sys
 from pathlib import Path
 
@@ -11,7 +10,7 @@ from src.evaluation import evaluate_run, load_ground_truth
 from src.failure_analysis import analyze_failures, gt_switches_to_events
 from src.mot_io import read_mot
 from src.reid import evaluate_reid_model
-from src.utils import load_json, save_json
+from src.utils import history_stamp, load_json, move_to_history, save_json, write_json_keeping_history
 
 
 def find_run_dirs(runs_dir: Path) -> list[Path]:
@@ -21,32 +20,41 @@ def find_run_dirs(runs_dir: Path) -> list[Path]:
 
 def evaluate_run_dir(run_dir: Path, dataset: dict, max_images: int) -> dict:
     run = load_json(run_dir / "run.json")
+    history_dir = run_dir / "history" / history_stamp()
     video_name = Path(run["video"]).stem
     pred = read_mot(run_dir / "tracks.txt")
     track_buffer = load_yaml(run_dir / "tracker.yaml").get("track_buffer", 30)
 
+    fps = run["video_metadata"]["fps"]
+
     # 1. Ground-truth metrics (only if the video segment has been annotated)
     evaluation = evaluate_run(run_dir, get_gt_path(dataset, video_name))
     gt_events = None
+    duration_min = run["frames_processed"] / fps / 60
 
     if evaluation is not None:
-        save_json(evaluation, run_dir / "evaluation.json")
+        write_json_keeping_history(evaluation, run_dir / "evaluation.json", history_dir)
         gt_events = gt_switches_to_events(evaluation["tracking"]["id_switch_events"], pred)
+        start_frame, end_frame = evaluation["annotated_frames"]
+        duration_min = (end_frame - start_frame) / fps / 60
 
     # 2. Failure cases: real ID switches if GT exists, otherwise probable ID switches (proxy)
     failures_dir = run_dir / "failures"
-    shutil.rmtree(failures_dir, ignore_errors=True)
+    move_to_history(failures_dir, history_dir)
 
     failures = analyze_failures(
         pred,
         get_video_path(dataset, video_name),
-        fps=run["video_metadata"]["fps"],
+        fps=fps,
         track_buffer=track_buffer,
         output_dir=failures_dir,
+        duration_min=duration_min,
         gt_events=gt_events,
         max_images=max_images,
     )
-    save_json(failures, run_dir / "failures.json")
+    if gt_events is not None:
+        failures["id_switches_without_previous_box"] = evaluation["tracking"]["id_switches"] - len(gt_events)
+    write_json_keeping_history(failures, run_dir / "failures.json", history_dir)
 
     return {"evaluation": evaluation, "failures": failures}
 
@@ -73,7 +81,8 @@ def evaluate_reid(dataset: dict, model_paths: list[str], output_path: Path) -> N
                   f"({result['num_crops']} crops, {result['num_identities']} people)")
 
     if results:
-        save_json(results, output_path)
+        history_dir = output_path.parent / "history" / history_stamp()
+        write_json_keeping_history(results, output_path, history_dir)
 
 
 def main():
