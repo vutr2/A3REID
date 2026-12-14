@@ -51,6 +51,7 @@ secrets.json
 # Model weights
 /models/*
 !/models/.gitkeep
+!/models/manifest.json
 
 *.pt
 *.pth
