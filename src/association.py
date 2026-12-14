@@ -41,14 +41,24 @@ def iou_matrix(boxes_a: list[BBox] | np.ndarray, boxes_b: list[BBox] | np.ndarra
     return np.where(union > 0, intersection / np.maximum(union, 1e-12), 0.0)
 
 
-def match_boxes(boxes_a: list[BBox], boxes_b: list[BBox], iou_threshold: float = 0.5) -> list[tuple[int, int]]:
-    # One-to-one matching that maximises total IoU, pairs below the threshold are dropped
-    if not 0.0 < iou_threshold <= 1.0:
-        raise ValueError(f"iou_threshold must be in (0, 1], got {iou_threshold}")
-
-    ious = iou_matrix(boxes_a, boxes_b)
+def assign_valid_pairs(ious: np.ndarray, iou_threshold: float) -> list[tuple[int, int]]:
+    # Pairs below the threshold are forbidden (not just dropped afterwards): a forbidden pair costs more than
+    # any set of valid pairs, so the assignment first maximises the number of valid matches, then minimises
+    # the total distance (1 - IoU). Same rule as CLEAR MOT / py-motmetrics. Running the Hungarian algorithm on
+    # the raw IoU matrix and filtering afterwards can lose a valid match (found by the motmetrics cross-check).
     if ious.size == 0:
         return []
 
-    rows, cols = linear_sum_assignment(-ious)
-    return [(int(r), int(c)) for r, c in zip(rows, cols) if ious[r, c] >= iou_threshold]
+    valid = ious >= iou_threshold
+    forbidden_cost = float(ious.size + 1)
+    cost = np.where(valid, 1.0 - ious, forbidden_cost)
+    rows, cols = linear_sum_assignment(cost)
+    return [(int(r), int(c)) for r, c in zip(rows, cols) if valid[r, c]]
+
+
+def match_boxes(boxes_a: list[BBox], boxes_b: list[BBox], iou_threshold: float = 0.5) -> list[tuple[int, int]]:
+    # One-to-one matching between two box lists, only pairs with IoU >= threshold
+    if not 0.0 < iou_threshold <= 1.0:
+        raise ValueError(f"iou_threshold must be in (0, 1], got {iou_threshold}")
+
+    return assign_valid_pairs(iou_matrix(boxes_a, boxes_b), iou_threshold)

@@ -6,9 +6,10 @@ from typing import Iterable
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
-from src.association import iou_matrix, match_boxes
+from src.association import assign_valid_pairs, iou_matrix, match_boxes
 from src.mot_io import filter_frames, group_by_frame, group_by_id, read_mot
 from src.schemas import Track
+from src.utils import relative_to_project
 
 
 def _safe_divide(numerator: float, denominator: float) -> float:
@@ -78,11 +79,9 @@ def match_frame_clear_mot(gt_tracks: list[Track], pred_tracks: list[Track], last
 
     if free_gt and free_pred:
         sub = ious[np.ix_(free_gt, free_pred)]
-        rows, cols = linear_sum_assignment(-sub)
 
-        for r, c in zip(rows, cols):
-            if sub[r, c] >= iou_threshold:
-                matches.append((free_gt[r], free_pred[c], float(sub[r, c])))
+        for r, c in assign_valid_pairs(sub, iou_threshold):
+            matches.append((free_gt[r], free_pred[c], float(sub[r, c])))
 
     return matches
 
@@ -341,7 +340,7 @@ def evaluate_run(run_dir: str | Path, gt_path: str | Path, iou_threshold: float 
     detection = evaluate_detection(gt, pred, iou_threshold=iou_threshold, frame_ids=frame_ids)
 
     return {
-        "gt_path": str(gt_path),
+        "gt_path": relative_to_project(gt_path),
         "annotated_frames": [frame_ids[0], frame_ids[-1] + 1],
         "detection": detection,
         "tracking": tracking,

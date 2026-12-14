@@ -1,5 +1,6 @@
 import hashlib
 import json
+import shutil
 import os
 import platform
 import random
@@ -22,6 +23,38 @@ def resolve_path(path: str | Path) -> Path:
     if path.is_absolute():
         return path
     return PROJECT_ROOT / path
+
+
+def relative_to_project(path: str | Path) -> str:
+    # Paths written into result files are kept relative, so they do not reveal the local user / machine
+    path = Path(path).resolve()
+    try:
+        return path.relative_to(PROJECT_ROOT.resolve()).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def move_to_history(path: Path, history_dir: Path) -> None:
+    # Never delete earlier results: move them aside (<...>/history/<timestamp>/<name>) and say so
+    if path.exists():
+        target = history_dir / path.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(path), str(target))
+        print(f"  kept previous {path.name} in {relative_to_project(target)}")
+
+
+def write_json_keeping_history(data: dict | list, path: Path, history_dir: Path) -> bool:
+    # Writes data only if it differs from the file on disk; the old file is moved to history first
+    if path.is_file():
+        if load_json(path) == json.loads(json.dumps(data)):
+            return False
+        move_to_history(path, history_dir)
+    save_json(data, path)
+    return True
+
+
+def history_stamp() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ")
 
 
 def set_seed(seed: int = 0) -> None:

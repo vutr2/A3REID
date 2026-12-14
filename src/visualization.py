@@ -31,6 +31,26 @@ def draw_tracks(frame: np.ndarray, tracks: list[Track], highlight_ids: set[int] 
     return canvas
 
 
+def blur_heads(frame: np.ndarray, bboxes: list, head_share: float = 0.45) -> np.ndarray:
+    # Anonymise people before an image leaves the machine: strong blur over the top part of every person box
+    blurred = frame.copy()
+    height, width = frame.shape[:2]
+
+    for x1, y1, x2, y2 in bboxes:
+        top = int(max(y1 - 0.05 * (y2 - y1), 0))
+        bottom = int(min(y1 + head_share * (y2 - y1), height))
+        left, right = int(max(x1, 0)), int(min(x2, width))
+        if bottom - top < 2 or right - left < 2:
+            continue
+
+        region = blurred[top:bottom, left:right]
+        small = cv2.resize(region, (max(1, (right - left) // 14), max(1, (bottom - top) // 14)), interpolation=cv2.INTER_AREA)
+        blurred[top:bottom, left:right] = cv2.GaussianBlur(
+            cv2.resize(small, (right - left, bottom - top), interpolation=cv2.INTER_LINEAR), (0, 0), 6)
+
+    return blurred
+
+
 def crop_around(frame: np.ndarray, bbox: BBox, scale: float = 3.0, size: tuple[int, int] = (360, 360)) -> np.ndarray:
     # Crop a region around the box (with context) and resize it to a fixed tile
     height, width = frame.shape[:2]
@@ -53,7 +73,7 @@ def add_caption(image: np.ndarray, text: str) -> np.ndarray:
 
 
 def save_event_image(frames: dict[int, np.ndarray], tracks_by_frame: dict[int, list[Track]], event: dict,
-                     output_path: str | Path) -> Path:
+                     output_path: str | Path, crop_scale: float = 2.0) -> Path:
     # Side by side: last frame of the old ID | first frame of the new ID, cropped around the person
     before_frame = event["before_frame"]
     after_frame = event["after_frame"]
@@ -69,7 +89,7 @@ def save_event_image(frames: dict[int, np.ndarray], tracks_by_frame: dict[int, l
         (after_frame, f"frame {after_frame}: ID {event['new_id']}"),
     ]:
         drawn = draw_tracks(frames[frame_id], tracks_by_frame.get(frame_id, []), highlight_ids=ids)
-        tiles.append(add_caption(crop_around(drawn, region, scale=2.0), label))
+        tiles.append(add_caption(crop_around(drawn, region, scale=crop_scale), label))
 
     title = np.zeros((30, tiles[0].shape[1] * 2, 3), dtype=np.uint8)
     cv2.putText(title, f"{event.get('cause', '')}  gap={event['gap_frames']} frames", (6, 20),

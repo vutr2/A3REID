@@ -135,7 +135,15 @@ def classify_event(event: dict, tracks_by_frame: dict[int, list[Track]], track_b
 
 
 def analyze_failures(tracks: list[Track], video_path: str | Path, fps: float, track_buffer: int,
-                     output_dir: str | Path, gt_events: list[dict] | None = None, max_images: int = 12) -> dict:
+                     output_dir: str | Path, duration_min: float, gt_events: list[dict] | None = None,
+                     max_images: int = 12) -> dict:
+    # duration_min is the length of the frames the events were counted on: the annotated segment for
+    # ground-truth ID switches, the processed frames for proxy events. It is required on purpose: the old
+    # default (last tracked frame of the whole video) gave a wrong rate for GT events, which only exist
+    # inside the annotated segment.
+    if duration_min <= 0:
+        raise ValueError(f"duration_min must be > 0, got {duration_min}")
+
     tracks_by_frame = group_by_frame(tracks)
     events = gt_events if gt_events is not None else find_probable_id_switches(tracks, fps)
     events = [classify_event(event, tracks_by_frame, track_buffer) for event in events]
@@ -155,11 +163,11 @@ def analyze_failures(tracks: list[Track], video_path: str | Path, fps: float, tr
         name = f"{index:02d}_{event['cause']}_f{event['after_frame']}_id{event['old_id']}to{event['new_id']}.jpg"
         images.append(str(save_event_image(frames, tracks_by_frame, event, output_path / name).name))
 
-    duration_min = (max(tracks_by_frame) + 1) / fps / 60 if tracks_by_frame else 0.0
     return {
         "source": "ground_truth" if gt_events is not None else "proxy",
         "num_events": len(events),
-        "events_per_min": round(len(events) / duration_min, 2) if duration_min > 0 else 0.0,
+        "duration_min": round(duration_min, 4),
+        "events_per_min": round(len(events) / duration_min, 2),
         "cause_counts": {cause: Counter(e["cause"] for e in events).get(cause, 0) for cause in CAUSES},
         "flag_counts": {flag: sum(e["flags"][flag] for e in events) for flag in CAUSES[:-1]},
         "images": images,
