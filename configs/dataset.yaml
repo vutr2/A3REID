@@ -1,0 +1,17 @@
+# Videos provided for the assignment (private, not committed - see .gitignore).
+# sha256 lets anyone check they run on exactly the same files.
+videos_dir: data/videos
+annotations_dir: data/annotations
+target: person
+
+videos:
+  cctv3:
+    file: cctv3.mp4
+    sha256: dc5f8818e969e12ad44b4b6a598a400f5c72df5f0ad6d904c1917229a8b5549c
+    scene: indoor retail store, fixed high-angle CCTV, crowded aisle with heavy occlusion
+    split: development   # used to tune thresholds
+  square:
+    file: square.mp4
+    sha256: bd8133eff5cc6a649f90bc3a2ff1ca7e2e0dbee356364e05cb65b0880010d5bd
+    scene: outdoor public square, fixed wide-angle camera far from people, very small targets
+    split: test          # kept for the final before / after comparison

@@ -1,0 +1,9 @@
+# ByteTrack (Zhang et al., 2022) - motion only: Kalman filter + IoU, two-stage matching of high / low score boxes.
+# Values are the Ultralytics 8.4.231 defaults (ultralytics/cfg/trackers/bytetrack.yaml).
+tracker_type: bytetrack
+track_high_thresh: 0.25   # first association uses boxes with score >= this
+track_low_thresh: 0.1     # second association recovers boxes with score in [low, high)
+new_track_thresh: 0.25    # an unmatched box starts a new ID only if score >= this
+track_buffer: 30          # frames a lost track is kept before its ID is dropped
+match_thresh: 0.8         # IoU-cost threshold for matching
+fuse_score: True          # multiply IoU similarity by detection score

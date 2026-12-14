@@ -1,0 +1,14 @@
+# BoT-SORT (Aharon et al., 2022) - ByteTrack + camera motion compensation, appearance (ReID) disabled.
+# Values are the Ultralytics 8.4.231 defaults (ultralytics/cfg/trackers/botsort.yaml).
+tracker_type: botsort
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.25
+track_buffer: 30
+match_thresh: 0.8
+fuse_score: True
+gmc_method: sparseOptFlow   # global motion compensation (cameras here are fixed, kept as default)
+proximity_thresh: 0.5       # min IoU before appearance is used for a track / box pair
+appearance_thresh: 0.8      # min cosine similarity to accept an appearance match
+with_reid: False
+model: auto

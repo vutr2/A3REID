@@ -1,0 +1,36 @@
+{
+    "downloaded_at": "2026-12-14T07:48:10+00:00",
+    "release": "https://github.com/ultralytics/assets/releases/download/v8.4.0",
+    "files": {
+        "detection/yolo11n.pt": {
+            "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11n.pt",
+            "size_bytes": 5613764,
+            "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+        },
+        "detection/yolo11s.pt": {
+            "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo11s.pt",
+            "size_bytes": 19313732,
+            "sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5"
+        },
+        "detection/yolo26n.pt": {
+            "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt",
+            "size_bytes": 5544453,
+            "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef"
+        },
+        "detection/yolo26s.pt": {
+            "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s.pt",
+            "size_bytes": 20422725,
+            "sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b"
+        },
+        "reid/yolo26n-reid.onnx": {
+            "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-reid.onnx",
+            "size_bytes": 9873245,
+            "sha256": "8529c383197ae4c468eda535d1b165f8b4162cf17bf5fbcff49c7cb6455bc0bb"
+        },
+        "reid/yolo26s-reid.onnx": {
+            "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s-reid.onnx",
+            "size_bytes": 28465202,
+            "sha256": "1cfff339245e6564f64e9e9a985b11fa55d5be939d1ac72da64ac5fcd9efa271"
+        }
+    }
+}

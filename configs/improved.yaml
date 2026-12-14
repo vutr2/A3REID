@@ -1,0 +1,18 @@
+# FROZEN 2026-12-14 (see results/tuning/SELECTION.md) - chosen on cctv3 (development) only.
+# Same settings as tuning run t5_botsort_no_reid.
+name: improved
+seed: 0
+device: auto
+
+detector:
+  model: models/detection/yolo26s.pt
+  confidence: 0.1
+  iou_threshold: 0.7
+  imgsz: 1280           # more pixels for small / distant people
+  classes: [0]
+
+tracker:
+  config: configs/trackers/botsort.yaml
+  overrides:
+    track_buffer: 90      # keep lost tracks ~7 s (13-15 fps) instead of 2 s
+    new_track_thresh: 0.5 # start a new ID only for confident boxes (fewer IDs from partial / weak boxes)

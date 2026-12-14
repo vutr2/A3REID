@@ -1,0 +1,15 @@
+# Baseline: smallest current Ultralytics detector at its default input size + motion-only ByteTrack.
+name: baseline
+seed: 0
+device: auto            # cuda:0 > mps > cpu
+
+detector:
+  model: models/detection/yolo26n.pt
+  confidence: 0.1       # Ultralytics default for mode=track; low boxes feed ByteTrack's second stage
+  iou_threshold: 0.7    # NMS IoU (YOLO26 is NMS-free end-to-end, kept for YOLO11)
+  imgsz: 640
+  classes: [0]          # COCO "person"
+
+tracker:
+  config: configs/trackers/bytetrack.yaml
+  overrides: {}

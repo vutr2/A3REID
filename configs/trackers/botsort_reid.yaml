@@ -1,0 +1,14 @@
+# BoT-SORT with an appearance (ReID) embedding: IoU + cosine distance of person embeddings.
+# ReID encoder: Ultralytics YOLO26s-reid ONNX (448 px input, 7.5 M params), see docs/references.md.
+tracker_type: botsort
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.25
+track_buffer: 30
+match_thresh: 0.8
+fuse_score: True
+gmc_method: sparseOptFlow
+proximity_thresh: 0.5
+appearance_thresh: 0.8
+with_reid: True
+model: models/reid/yolo26s-reid.onnx

@@ -1,0 +1,38 @@
+# Cumulative ablation: each step changes one thing on top of the previous one,
+# so the effect of every change can be read from consecutive rows.
+base: configs/baseline.yaml
+
+experiments:
+  - name: e0_baseline
+    description: YOLO26n 640 + ByteTrack (defaults)
+    overrides: {}
+
+  - name: e1_detector_s
+    description: larger detector YOLO26s
+    overrides:
+      detector: {model: models/detection/yolo26s.pt}
+
+  - name: e2_imgsz_1280
+    description: input 1280 px for small / distant people
+    overrides:
+      detector: {model: models/detection/yolo26s.pt, imgsz: 1280}
+
+  - name: e3_botsort
+    description: BoT-SORT (camera motion compensation), no ReID
+    overrides:
+      detector: {model: models/detection/yolo26s.pt, imgsz: 1280}
+      tracker: {config: configs/trackers/botsort.yaml}
+
+  - name: e4_botsort_reid
+    description: BoT-SORT + YOLO26s-reid appearance embedding
+    overrides:
+      detector: {model: models/detection/yolo26s.pt, imgsz: 1280}
+      tracker: {config: configs/trackers/botsort_reid.yaml}
+
+  - name: e5_reid_buffer
+    description: keep lost tracks 6 s instead of 2 s so ReID can re-attach people after occlusion
+    overrides:
+      detector: {model: models/detection/yolo26s.pt, imgsz: 1280}
+      tracker:
+        config: configs/trackers/botsort_reid.yaml
+        overrides: {track_buffer: 90}

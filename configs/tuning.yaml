@@ -1,0 +1,59 @@
+# Tracker tuning, run on the development video only (cctv3):
+#   python scripts/run_experiments.py --experiments configs/tuning.yaml --videos cctv3 --output-dir results/tuning
+# Starting point = e4 (YOLO26s 1280 + BoT-SORT + ReID). Each row changes the tracker only.
+base: configs/baseline.yaml
+
+experiments:
+  - name: t0_reid_default
+    description: BoT-SORT + ReID, Ultralytics defaults (= e4)
+    overrides:
+      detector: {model: models/detection/yolo26s.pt, imgsz: 1280}
+      tracker: {config: configs/trackers/botsort_reid.yaml}
+
+  - name: t1_proximity_02
+    description: use appearance when IoU >= 0.2 (default 0.5) so ReID can re-attach people who moved
+    overrides:
+      detector: {model: models/detection/yolo26s.pt, imgsz: 1280}
+      tracker:
+        config: configs/trackers/botsort_reid.yaml
+        overrides: {proximity_thresh: 0.2}
+
+  - name: t2_proximity_02_buffer_90
+    description: t1 + keep lost tracks 90 frames (about 7 s at 13 fps)
+    overrides:
+      detector: {model: models/detection/yolo26s.pt, imgsz: 1280}
+      tracker:
+        config: configs/trackers/botsort_reid.yaml
+        overrides: {proximity_thresh: 0.2, track_buffer: 90}
+
+  - name: t3_new_track_05
+    description: t2 + start a new ID only for boxes with score >= 0.5 (fewer IDs from partial / weak boxes)
+    overrides:
+      detector: {model: models/detection/yolo26s.pt, imgsz: 1280}
+      tracker:
+        config: configs/trackers/botsort_reid.yaml
+        overrides: {proximity_thresh: 0.2, track_buffer: 90, new_track_thresh: 0.5}
+
+  - name: t4_bytetrack_same_params
+    description: t3 settings without ReID / GMC (ByteTrack) - isolates the effect of the appearance model
+    overrides:
+      detector: {model: models/detection/yolo26s.pt, imgsz: 1280}
+      tracker:
+        config: configs/trackers/bytetrack.yaml
+        overrides: {track_buffer: 90, new_track_thresh: 0.5}
+
+  - name: t5_botsort_no_reid
+    description: t4 settings with BoT-SORT motion model (GMC), still no ReID
+    overrides:
+      detector: {model: models/detection/yolo26s.pt, imgsz: 1280}
+      tracker:
+        config: configs/trackers/botsort.yaml
+        overrides: {track_buffer: 90, new_track_thresh: 0.5}
+
+  - name: t6_reid_strict
+    description: t3 with a stricter appearance match (cosine distance <= 0.2 instead of 0.4)
+    overrides:
+      detector: {model: models/detection/yolo26s.pt, imgsz: 1280}
+      tracker:
+        config: configs/trackers/botsort_reid.yaml
+        overrides: {proximity_thresh: 0.2, track_buffer: 90, new_track_thresh: 0.5, appearance_thresh: 0.9}
