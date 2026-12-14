@@ -1,0 +1,332 @@
+{
+    "created_at": "2026-12-14T14:23:54+00:00",
+    "reference": "py-motmetrics 1.4.0",
+    "iou_threshold": 0.5,
+    "tracking": [
+        {
+            "run": "results/baseline/cctv3",
+            "all_match": true,
+            "metrics": {
+                "mota": {
+                    "ours": 0.5042,
+                    "motmetrics": 0.504212,
+                    "match": true
+                },
+                "idf1": {
+                    "ours": 0.4733,
+                    "motmetrics": 0.473306,
+                    "match": true
+                },
+                "idp": {
+                    "ours": 0.5621,
+                    "motmetrics": 0.562081,
+                    "match": true
+                },
+                "idr": {
+                    "ours": 0.4087,
+                    "motmetrics": 0.408748,
+                    "match": true
+                },
+                "id_switches": {
+                    "ours": 67,
+                    "motmetrics": 67.0,
+                    "match": true
+                },
+                "fragmentations": {
+                    "ours": 99,
+                    "motmetrics": 99.0,
+                    "match": true
+                },
+                "fp": {
+                    "ours": 721,
+                    "motmetrics": 721.0,
+                    "match": true
+                },
+                "fn": {
+                    "ours": 2567,
+                    "motmetrics": 2567.0,
+                    "match": true
+                },
+                "precision": {
+                    "ours": 0.8535,
+                    "motmetrics": 0.853485,
+                    "match": true
+                },
+                "recall": {
+                    "ours": 0.6207,
+                    "motmetrics": 0.620659,
+                    "match": true
+                },
+                "mostly_tracked": {
+                    "ours": 9,
+                    "motmetrics": 9.0,
+                    "match": true
+                },
+                "mostly_lost": {
+                    "ours": 12,
+                    "motmetrics": 12.0,
+                    "match": true
+                },
+                "detection_precision": {
+                    "ours": 0.8535,
+                    "motmetrics": 0.853485,
+                    "match": true
+                },
+                "detection_recall": {
+                    "ours": 0.6207,
+                    "motmetrics": 0.620659,
+                    "match": true
+                }
+            },
+            "saved_evaluation_differs": {}
+        },
+        {
+            "run": "results/baseline/square",
+            "all_match": true,
+            "metrics": {
+                "mota": {
+                    "ours": 0.1518,
+                    "motmetrics": 0.151783,
+                    "match": true
+                },
+                "idf1": {
+                    "ours": 0.2204,
+                    "motmetrics": 0.220394,
+                    "match": true
+                },
+                "idp": {
+                    "ours": 0.5476,
+                    "motmetrics": 0.547599,
+                    "match": true
+                },
+                "idr": {
+                    "ours": 0.138,
+                    "motmetrics": 0.13796,
+                    "match": true
+                },
+                "id_switches": {
+                    "ours": 55,
+                    "motmetrics": 55.0,
+                    "match": true
+                },
+                "fragmentations": {
+                    "ours": 235,
+                    "motmetrics": 235.0,
+                    "match": true
+                },
+                "fp": {
+                    "ours": 697,
+                    "motmetrics": 697.0,
+                    "match": true
+                },
+                "fn": {
+                    "ours": 11520,
+                    "motmetrics": 11520.0,
+                    "match": true
+                },
+                "precision": {
+                    "ours": 0.8088,
+                    "motmetrics": 0.808779,
+                    "match": true
+                },
+                "recall": {
+                    "ours": 0.2038,
+                    "motmetrics": 0.20376,
+                    "match": true
+                },
+                "mostly_tracked": {
+                    "ours": 2,
+                    "motmetrics": 2.0,
+                    "match": true
+                },
+                "mostly_lost": {
+                    "ours": 113,
+                    "motmetrics": 113.0,
+                    "match": true
+                },
+                "detection_precision": {
+                    "ours": 0.8088,
+                    "motmetrics": 0.808779,
+                    "match": true
+                },
+                "detection_recall": {
+                    "ours": 0.2038,
+                    "motmetrics": 0.20376,
+                    "match": true
+                }
+            },
+            "saved_evaluation_differs": {}
+        },
+        {
+            "run": "results/improved/cctv3",
+            "all_match": true,
+            "metrics": {
+                "mota": {
+                    "ours": 0.8422,
+                    "motmetrics": 0.842175,
+                    "match": true
+                },
+                "idf1": {
+                    "ours": 0.8704,
+                    "motmetrics": 0.870395,
+                    "match": true
+                },
+                "idp": {
+                    "ours": 0.8714,
+                    "motmetrics": 0.871426,
+                    "match": true
+                },
+                "idr": {
+                    "ours": 0.8694,
+                    "motmetrics": 0.869366,
+                    "match": true
+                },
+                "id_switches": {
+                    "ours": 12,
+                    "motmetrics": 12.0,
+                    "match": true
+                },
+                "fragmentations": {
+                    "ours": 31,
+                    "motmetrics": 31.0,
+                    "match": true
+                },
+                "fp": {
+                    "ours": 520,
+                    "motmetrics": 520.0,
+                    "match": true
+                },
+                "fn": {
+                    "ours": 536,
+                    "motmetrics": 536.0,
+                    "match": true
+                },
+                "precision": {
+                    "ours": 0.923,
+                    "motmetrics": 0.922974,
+                    "match": true
+                },
+                "recall": {
+                    "ours": 0.9208,
+                    "motmetrics": 0.920792,
+                    "match": true
+                },
+                "mostly_tracked": {
+                    "ours": 38,
+                    "motmetrics": 38.0,
+                    "match": true
+                },
+                "mostly_lost": {
+                    "ours": 0,
+                    "motmetrics": 0.0,
+                    "match": true
+                },
+                "detection_precision": {
+                    "ours": 0.923,
+                    "motmetrics": 0.922974,
+                    "match": true
+                },
+                "detection_recall": {
+                    "ours": 0.9208,
+                    "motmetrics": 0.920792,
+                    "match": true
+                }
+            },
+            "saved_evaluation_differs": {}
+        },
+        {
+            "run": "results/improved/square",
+            "all_match": true,
+            "metrics": {
+                "mota": {
+                    "ours": 0.9925,
+                    "motmetrics": 0.992535,
+                    "match": true
+                },
+                "idf1": {
+                    "ours": 0.9963,
+                    "motmetrics": 0.996276,
+                    "match": true
+                },
+                "idp": {
+                    "ours": 0.9941,
+                    "motmetrics": 0.994082,
+                    "match": true
+                },
+                "idr": {
+                    "ours": 0.9985,
+                    "motmetrics": 0.998479,
+                    "match": true
+                },
+                "id_switches": {
+                    "ours": 12,
+                    "motmetrics": 12.0,
+                    "match": true
+                },
+                "fragmentations": {
+                    "ours": 15,
+                    "motmetrics": 15.0,
+                    "match": true
+                },
+                "fp": {
+                    "ours": 80,
+                    "motmetrics": 80.0,
+                    "match": true
+                },
+                "fn": {
+                    "ours": 16,
+                    "motmetrics": 16.0,
+                    "match": true
+                },
+                "precision": {
+                    "ours": 0.9945,
+                    "motmetrics": 0.994495,
+                    "match": true
+                },
+                "recall": {
+                    "ours": 0.9989,
+                    "motmetrics": 0.998894,
+                    "match": true
+                },
+                "mostly_tracked": {
+                    "ours": 131,
+                    "motmetrics": 131.0,
+                    "match": true
+                },
+                "mostly_lost": {
+                    "ours": 0,
+                    "motmetrics": 0.0,
+                    "match": true
+                },
+                "detection_precision": {
+                    "ours": 0.9945,
+                    "motmetrics": 0.994495,
+                    "match": true
+                },
+                "detection_recall": {
+                    "ours": 0.9989,
+                    "motmetrics": 0.998894,
+                    "match": true
+                }
+            },
+            "saved_evaluation_differs": {}
+        }
+    ],
+    "reid": [
+        {
+            "ours": {
+                "num_queries": 120,
+                "num_gallery": 120,
+                "rank1": 0.1667,
+                "rank5": 0.5583,
+                "mAP": 0.1752
+            },
+            "brute_force": {
+                "rank1": 0.16666666666666666,
+                "mAP": 0.1752432206699012,
+                "num_queries": 120
+            },
+            "match": true
+        }
+    ]
+}

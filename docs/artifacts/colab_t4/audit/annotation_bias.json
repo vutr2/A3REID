@@ -1,0 +1,57 @@
+{
+    "created_at": "2026-12-14T14:38:49+00:00",
+    "videos": {
+        "cctv3": {
+            "preannotation_config": "improved",
+            "gt_boxes": 6767,
+            "preannotation_boxes": 6751,
+            "gt_ids": 41,
+            "preannotation_ids": 50,
+            "share_gt_boxes_unchanged_iou_ge_0.99": 0.8437,
+            "median_best_iou_gt_to_preannotation": 1.0,
+            "preannotation_scored_against_gt": {
+                "idf1": 0.8704,
+                "mota": 0.8422,
+                "id_switches": 12,
+                "fp": 520,
+                "fn": 536
+            },
+            "runs_scored_against_preannotation": {
+                "baseline": {
+                    "idf1_vs_preannotation": 0.5415,
+                    "mota_vs_preannotation": 0.5927
+                },
+                "improved": {
+                    "idf1_vs_preannotation": 1.0,
+                    "mota_vs_preannotation": 1.0
+                }
+            }
+        },
+        "square": {
+            "preannotation_config": "improved",
+            "gt_boxes": 14468,
+            "preannotation_boxes": 14532,
+            "gt_ids": 131,
+            "preannotation_ids": 132,
+            "share_gt_boxes_unchanged_iou_ge_0.99": 0.9984,
+            "median_best_iou_gt_to_preannotation": 1.0,
+            "preannotation_scored_against_gt": {
+                "idf1": 0.9963,
+                "mota": 0.9925,
+                "id_switches": 12,
+                "fp": 80,
+                "fn": 16
+            },
+            "runs_scored_against_preannotation": {
+                "baseline": {
+                    "idf1_vs_preannotation": 0.2201,
+                    "mota_vs_preannotation": 0.153
+                },
+                "improved": {
+                    "idf1_vs_preannotation": 1.0,
+                    "mota_vs_preannotation": 1.0
+                }
+            }
+        }
+    }
+}

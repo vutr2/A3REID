@@ -1,0 +1,668 @@
+{
+    "strict": [
+        {
+            "check": "baseline/cctv3.video_sha256",
+            "reference": "dc5f8818e969e12ad44b4b6a598a400f5c72df5f0ad6d904c1917229a8b5549c",
+            "current": "dc5f8818e969e12ad44b4b6a598a400f5c72df5f0ad6d904c1917229a8b5549c",
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.detector_sha256",
+            "reference": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+            "current": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.frames_processed",
+            "reference": 1283,
+            "current": 1283,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.num_ids",
+            "reference": 181,
+            "current": 181,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.num_boxes",
+            "reference": 11986,
+            "current": 11986,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracks_sha256",
+            "reference": "a7419d385109629dc66a46aeb60b00dc05cd9623a57a8c2225353df172cf962c",
+            "current": "a7419d385109629dc66a46aeb60b00dc05cd9623a57a8c2225353df172cf962c",
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.idf1",
+            "reference": 0.4733,
+            "current": 0.4733,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.idp",
+            "reference": 0.5621,
+            "current": 0.5621,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.idr",
+            "reference": 0.4087,
+            "current": 0.4087,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.fragmentations",
+            "reference": 99,
+            "current": 99,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.fp",
+            "reference": 721,
+            "current": 721,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.fn",
+            "reference": 2567,
+            "current": 2567,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.precision",
+            "reference": 0.8535,
+            "current": 0.8535,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.recall",
+            "reference": 0.6207,
+            "current": 0.6207,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.mostly_tracked",
+            "reference": 9,
+            "current": 9,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.mostly_lost",
+            "reference": 12,
+            "current": 12,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.num_gt_ids",
+            "reference": 41,
+            "current": 41,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.num_pred_ids",
+            "reference": 83,
+            "current": 83,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.detection.precision",
+            "reference": 0.8535,
+            "current": 0.8535,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.detection.recall",
+            "reference": 0.6207,
+            "current": 0.6207,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.detection.f1",
+            "reference": 0.7187,
+            "current": 0.7187,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.video_sha256",
+            "reference": "bd8133eff5cc6a649f90bc3a2ff1ca7e2e0dbee356364e05cb65b0880010d5bd",
+            "current": "bd8133eff5cc6a649f90bc3a2ff1ca7e2e0dbee356364e05cb65b0880010d5bd",
+            "ok": true
+        },
+        {
+            "check": "baseline/square.detector_sha256",
+            "reference": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+            "current": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+            "ok": true
+        },
+        {
+            "check": "baseline/square.frames_processed",
+            "reference": 4494,
+            "current": 4494,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.num_ids",
+            "reference": 551,
+            "current": 551,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.num_boxes",
+            "reference": 28626,
+            "current": 28626,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracks_sha256",
+            "reference": "8c077d7af133f46c6bdd7488609987158853c1cc3c21021e80ea05402750a720",
+            "current": "8c077d7af133f46c6bdd7488609987158853c1cc3c21021e80ea05402750a720",
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.idf1",
+            "reference": 0.2204,
+            "current": 0.2204,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.idp",
+            "reference": 0.5476,
+            "current": 0.5476,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.idr",
+            "reference": 0.138,
+            "current": 0.138,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.mota",
+            "reference": 0.1518,
+            "current": 0.1518,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.id_switches",
+            "reference": 55,
+            "current": 55,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.id_switches_per_min",
+            "reference": 82.39,
+            "current": 82.39,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.fragmentations",
+            "reference": 235,
+            "current": 235,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.fp",
+            "reference": 697,
+            "current": 697,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.fn",
+            "reference": 11520,
+            "current": 11520,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.precision",
+            "reference": 0.8088,
+            "current": 0.8088,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.recall",
+            "reference": 0.2038,
+            "current": 0.2038,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.mostly_tracked",
+            "reference": 2,
+            "current": 2,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.mostly_lost",
+            "reference": 113,
+            "current": 113,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.num_gt_ids",
+            "reference": 131,
+            "current": 131,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.tracking.num_pred_ids",
+            "reference": 66,
+            "current": 66,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.detection.precision",
+            "reference": 0.8088,
+            "current": 0.8088,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.detection.recall",
+            "reference": 0.2038,
+            "current": 0.2038,
+            "ok": true
+        },
+        {
+            "check": "baseline/square.detection.f1",
+            "reference": 0.3255,
+            "current": 0.3255,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.video_sha256",
+            "reference": "dc5f8818e969e12ad44b4b6a598a400f5c72df5f0ad6d904c1917229a8b5549c",
+            "current": "dc5f8818e969e12ad44b4b6a598a400f5c72df5f0ad6d904c1917229a8b5549c",
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.detector_sha256",
+            "reference": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+            "current": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.frames_processed",
+            "reference": 1283,
+            "current": 1283,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.num_ids",
+            "reference": 87,
+            "current": 87,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.num_boxes",
+            "reference": 16289,
+            "current": 16289,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracks_sha256",
+            "reference": "1d2c5a29f961976a126a7534c1d132e72fa8ce99ff0fdafb44baf6897ce1704a",
+            "current": "1d2c5a29f961976a126a7534c1d132e72fa8ce99ff0fdafb44baf6897ce1704a",
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.idf1",
+            "reference": 0.8704,
+            "current": 0.8704,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.idp",
+            "reference": 0.8714,
+            "current": 0.8714,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.idr",
+            "reference": 0.8694,
+            "current": 0.8694,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.mota",
+            "reference": 0.8422,
+            "current": 0.8422,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.id_switches",
+            "reference": 12,
+            "current": 12,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.id_switches_per_min",
+            "reference": 17.986,
+            "current": 17.986,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.fragmentations",
+            "reference": 31,
+            "current": 31,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.fp",
+            "reference": 520,
+            "current": 520,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.fn",
+            "reference": 536,
+            "current": 536,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.precision",
+            "reference": 0.923,
+            "current": 0.923,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.recall",
+            "reference": 0.9208,
+            "current": 0.9208,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.mostly_tracked",
+            "reference": 38,
+            "current": 38,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.mostly_lost",
+            "reference": 0,
+            "current": 0,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.num_gt_ids",
+            "reference": 41,
+            "current": 41,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.tracking.num_pred_ids",
+            "reference": 50,
+            "current": 50,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.detection.precision",
+            "reference": 0.923,
+            "current": 0.923,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.detection.recall",
+            "reference": 0.9208,
+            "current": 0.9208,
+            "ok": true
+        },
+        {
+            "check": "improved/cctv3.detection.f1",
+            "reference": 0.9219,
+            "current": 0.9219,
+            "ok": true
+        },
+        {
+            "check": "improved/square.video_sha256",
+            "reference": "bd8133eff5cc6a649f90bc3a2ff1ca7e2e0dbee356364e05cb65b0880010d5bd",
+            "current": "bd8133eff5cc6a649f90bc3a2ff1ca7e2e0dbee356364e05cb65b0880010d5bd",
+            "ok": true
+        },
+        {
+            "check": "improved/square.detector_sha256",
+            "reference": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+            "current": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+            "ok": true
+        },
+        {
+            "check": "improved/square.frames_processed",
+            "reference": 4494,
+            "current": 4494,
+            "ok": true
+        },
+        {
+            "check": "improved/square.num_ids",
+            "reference": 700,
+            "current": 700,
+            "ok": true
+        },
+        {
+            "check": "improved/square.num_boxes",
+            "reference": 123716,
+            "current": 123716,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracks_sha256",
+            "reference": "9894857cd9a61ed850b50aac6f3a115ffdb2ccf7361d518e0f10d134d7a92e57",
+            "current": "9894857cd9a61ed850b50aac6f3a115ffdb2ccf7361d518e0f10d134d7a92e57",
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.idf1",
+            "reference": 0.9963,
+            "current": 0.9963,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.idp",
+            "reference": 0.9941,
+            "current": 0.9941,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.idr",
+            "reference": 0.9985,
+            "current": 0.9985,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.mota",
+            "reference": 0.9925,
+            "current": 0.9925,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.id_switches",
+            "reference": 12,
+            "current": 12,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.id_switches_per_min",
+            "reference": 17.976,
+            "current": 17.976,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.fragmentations",
+            "reference": 15,
+            "current": 15,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.fp",
+            "reference": 80,
+            "current": 80,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.fn",
+            "reference": 16,
+            "current": 16,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.precision",
+            "reference": 0.9945,
+            "current": 0.9945,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.recall",
+            "reference": 0.9989,
+            "current": 0.9989,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.mostly_tracked",
+            "reference": 131,
+            "current": 131,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.mostly_lost",
+            "reference": 0,
+            "current": 0,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.num_gt_ids",
+            "reference": 131,
+            "current": 131,
+            "ok": true
+        },
+        {
+            "check": "improved/square.tracking.num_pred_ids",
+            "reference": 132,
+            "current": 132,
+            "ok": true
+        },
+        {
+            "check": "improved/square.detection.precision",
+            "reference": 0.9945,
+            "current": 0.9945,
+            "ok": true
+        },
+        {
+            "check": "improved/square.detection.recall",
+            "reference": 0.9989,
+            "current": 0.9989,
+            "ok": true
+        },
+        {
+            "check": "improved/square.detection.f1",
+            "reference": 0.9967,
+            "current": 0.9967,
+            "ok": true
+        }
+    ],
+    "known_corrections": [
+        {
+            "check": "baseline/cctv3.tracking.mota",
+            "reference": {
+                "original": 0.5044,
+                "corrected": 0.5042
+            },
+            "current": 0.5042,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.id_switches",
+            "reference": {
+                "original": 66,
+                "corrected": 67
+            },
+            "current": 67,
+            "ok": true
+        },
+        {
+            "check": "baseline/cctv3.tracking.id_switches_per_min",
+            "reference": {
+                "original": 98.924,
+                "corrected": 100.423
+            },
+            "current": 100.423,
+            "ok": true
+        }
+    ],
+    "informative": [
+        {
+            "check": "reid.cctv3/yolo26n-reid.onnx.rank1",
+            "reference": 0.8499,
+            "current": 0.8499,
+            "ok": true
+        },
+        {
+            "check": "reid.cctv3/yolo26n-reid.onnx.mAP",
+            "reference": 0.5365,
+            "current": 0.5365,
+            "ok": true
+        },
+        {
+            "check": "reid.cctv3/yolo26s-reid.onnx.rank1",
+            "reference": 0.8437,
+            "current": 0.8437,
+            "ok": true
+        },
+        {
+            "check": "reid.cctv3/yolo26s-reid.onnx.mAP",
+            "reference": 0.5277,
+            "current": 0.5277,
+            "ok": true
+        },
+        {
+            "check": "reid.square/yolo26n-reid.onnx.rank1",
+            "reference": 0.6473,
+            "current": 0.6473,
+            "ok": true
+        },
+        {
+            "check": "reid.square/yolo26n-reid.onnx.mAP",
+            "reference": 0.3339,
+            "current": 0.3339,
+            "ok": true
+        },
+        {
+            "check": "reid.square/yolo26s-reid.onnx.rank1",
+            "reference": 0.5849,
+            "current": 0.5849,
+            "ok": true
+        },
+        {
+            "check": "reid.square/yolo26s-reid.onnx.mAP",
+            "reference": 0.2735,
+            "current": 0.2735,
+            "ok": true
+        },
+        {
+            "check": "benchmark.baseline/cctv3.fps_mean",
+            "reference": 40.45,
+            "current": 40.45,
+            "ok": true
+        },
+        {
+            "check": "benchmark.baseline/square.fps_mean",
+            "reference": 32.09,
+            "current": 32.09,
+            "ok": true
+        },
+        {
+            "check": "benchmark.improved/cctv3.fps_mean",
+            "reference": 21.63,
+            "current": 21.63,
+            "ok": true
+        },
+        {
+            "check": "benchmark.improved/square.fps_mean",
+            "reference": 13.11,
+            "current": 13.11,
+            "ok": true
+        }
+    ],
+    "missing": [],
+    "strict_ok": true,
+    "created_at": "2026-12-14T14:23:53+00:00"
+}

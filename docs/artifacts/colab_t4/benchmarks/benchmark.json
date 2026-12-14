@@ -1,0 +1,293 @@
+{
+    "created_at": "2026-12-14T13:13:13+00:00",
+    "note": "Close other heavy programs while benchmarking; values are mean +- std over repeats.",
+    "system": {
+        "os": "Linux 6.6.159+ (Linux-6.6.159+-x86_64-with-glibc2.39)",
+        "machine": "x86_64",
+        "macos_version": null,
+        "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+        "cpu_cores_physical": 1,
+        "cpu_cores_logical": 2,
+        "ram_gb": 12.67,
+        "gpu": {
+            "name": "Tesla T4",
+            "memory_gb": 14.56,
+            "cuda_version": "13.0",
+            "cudnn_version": 92900,
+            "driver_version": "580.82.07"
+        },
+        "python": "3.13.18",
+        "packages": {
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130",
+            "ultralytics": "8.4.231",
+            "opencv-python": "5.1.0.95",
+            "numpy": "2.4.6",
+            "scipy": "1.16.3",
+            "onnxruntime": null,
+            "lap": "0.5.14"
+        }
+    },
+    "results": [
+        {
+            "config": "baseline",
+            "video": "cctv3",
+            "frames_per_run": 500,
+            "repeats": 3,
+            "fps_end_to_end": {
+                "mean": 40.45,
+                "std": 0.5
+            },
+            "latency_ms": {
+                "preprocess": {
+                    "mean": 2.76,
+                    "std": 0.04
+                },
+                "inference": {
+                    "mean": 13.79,
+                    "std": 0.14
+                },
+                "postprocess": {
+                    "mean": 1.82,
+                    "std": 0.06
+                },
+                "tracking": {
+                    "mean": 3.52,
+                    "std": 0.11
+                },
+                "pipeline": {
+                    "mean": 21.9,
+                    "std": 0.28
+                },
+                "decode": {
+                    "mean": 2.11,
+                    "std": 0.04
+                },
+                "total": {
+                    "mean": 24.01,
+                    "std": 0.29
+                }
+            },
+            "latency_p95_ms": {
+                "mean": 37.96,
+                "std": 3.01
+            },
+            "cpu_percent": {
+                "mean": 117.0,
+                "std": 0.75
+            },
+            "rss_mb_peak": {
+                "mean": 1716.23,
+                "std": 6.86
+            },
+            "gpu_backend": "nvml",
+            "gpu_util_percent": {
+                "mean": 28.63,
+                "std": 3.12
+            },
+            "gpu_memory_mb_peak": {
+                "mean": 700.2,
+                "std": 8.0
+            },
+            "torch_gpu_memory_mb": {
+                "mean": 67.3,
+                "std": 5.76
+            }
+        },
+        {
+            "config": "baseline",
+            "video": "square",
+            "frames_per_run": 500,
+            "repeats": 3,
+            "fps_end_to_end": {
+                "mean": 32.09,
+                "std": 0.64
+            },
+            "latency_ms": {
+                "preprocess": {
+                    "mean": 2.91,
+                    "std": 0.08
+                },
+                "inference": {
+                    "mean": 15.89,
+                    "std": 0.43
+                },
+                "postprocess": {
+                    "mean": 1.91,
+                    "std": 0.06
+                },
+                "tracking": {
+                    "mean": 3.39,
+                    "std": 0.08
+                },
+                "pipeline": {
+                    "mean": 24.11,
+                    "std": 0.57
+                },
+                "decode": {
+                    "mean": 6.46,
+                    "std": 0.12
+                },
+                "total": {
+                    "mean": 30.57,
+                    "std": 0.63
+                }
+            },
+            "latency_p95_ms": {
+                "mean": 55.47,
+                "std": 2.03
+            },
+            "cpu_percent": {
+                "mean": 132.17,
+                "std": 2.69
+            },
+            "rss_mb_peak": {
+                "mean": 1753.93,
+                "std": 5.14
+            },
+            "gpu_backend": "nvml",
+            "gpu_util_percent": {
+                "mean": 24.0,
+                "std": 1.39
+            },
+            "gpu_memory_mb_peak": {
+                "mean": 714.87,
+                "std": 5.77
+            },
+            "torch_gpu_memory_mb": {
+                "mean": 77.53,
+                "std": 7.27
+            }
+        },
+        {
+            "config": "improved",
+            "video": "cctv3",
+            "frames_per_run": 500,
+            "repeats": 3,
+            "fps_end_to_end": {
+                "mean": 21.63,
+                "std": 0.21
+            },
+            "latency_ms": {
+                "preprocess": {
+                    "mean": 6.5,
+                    "std": 0.13
+                },
+                "inference": {
+                    "mean": 17.89,
+                    "std": 0.16
+                },
+                "postprocess": {
+                    "mean": 1.88,
+                    "std": 0.03
+                },
+                "tracking": {
+                    "mean": 17.23,
+                    "std": 0.21
+                },
+                "pipeline": {
+                    "mean": 43.51,
+                    "std": 0.39
+                },
+                "decode": {
+                    "mean": 1.85,
+                    "std": 0.08
+                },
+                "total": {
+                    "mean": 45.35,
+                    "std": 0.46
+                }
+            },
+            "latency_p95_ms": {
+                "mean": 61.48,
+                "std": 1.61
+            },
+            "cpu_percent": {
+                "mean": 108.6,
+                "std": 0.92
+            },
+            "rss_mb_peak": {
+                "mean": 1773.63,
+                "std": 5.12
+            },
+            "gpu_backend": "nvml",
+            "gpu_util_percent": {
+                "mean": 38.03,
+                "std": 0.78
+            },
+            "gpu_memory_mb_peak": {
+                "mean": 850.2,
+                "std": 28.84
+            },
+            "torch_gpu_memory_mb": {
+                "mean": 210.73,
+                "std": 35.6
+            }
+        },
+        {
+            "config": "improved",
+            "video": "square",
+            "frames_per_run": 500,
+            "repeats": 3,
+            "fps_end_to_end": {
+                "mean": 13.11,
+                "std": 0.42
+            },
+            "latency_ms": {
+                "preprocess": {
+                    "mean": 10.54,
+                    "std": 0.22
+                },
+                "inference": {
+                    "mean": 26.05,
+                    "std": 1.29
+                },
+                "postprocess": {
+                    "mean": 2.54,
+                    "std": 0.05
+                },
+                "tracking": {
+                    "mean": 31.11,
+                    "std": 0.78
+                },
+                "pipeline": {
+                    "mean": 70.24,
+                    "std": 2.33
+                },
+                "decode": {
+                    "mean": 4.83,
+                    "std": 0.31
+                },
+                "total": {
+                    "mean": 75.07,
+                    "std": 2.46
+                }
+            },
+            "latency_p95_ms": {
+                "mean": 101.05,
+                "std": 2.47
+            },
+            "cpu_percent": {
+                "mean": 115.53,
+                "std": 1.37
+            },
+            "rss_mb_peak": {
+                "mean": 1796.97,
+                "std": 5.97
+            },
+            "gpu_backend": "nvml",
+            "gpu_util_percent": {
+                "mean": 34.63,
+                "std": 0.31
+            },
+            "gpu_memory_mb_peak": {
+                "mean": 960.2,
+                "std": 34.12
+            },
+            "torch_gpu_memory_mb": {
+                "mean": 318.67,
+                "std": 36.6
+            }
+        }
+    ]
+}

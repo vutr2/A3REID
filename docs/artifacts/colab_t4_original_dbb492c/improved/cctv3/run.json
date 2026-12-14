@@ -1,0 +1,112 @@
+{
+    "created_at": "2026-12-14T12:52:32+00:00",
+    "config_name": "improved",
+    "video": "cctv3.mp4",
+    "video_sha256": "dc5f8818e969e12ad44b4b6a598a400f5c72df5f0ad6d904c1917229a8b5549c",
+    "detector_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+    "tracker_yaml": "tracker.yaml",
+    "reid_model": null,
+    "device": "cuda:0",
+    "frames_processed": 1283,
+    "video_metadata": {
+        "filename": "cctv3.mp4",
+        "width": 1270,
+        "height": 720,
+        "fps": 13.09,
+        "frame_count": 1283,
+        "duration_sec": 97.99,
+        "size_mb": 28.06
+    },
+    "track_stats": {
+        "num_frames": 1283,
+        "duration_min": 1.634,
+        "num_boxes": 16289,
+        "boxes_per_frame": 12.696,
+        "num_ids": 87,
+        "ids_per_min": 53.26,
+        "track_length_sec_mean": 15.55,
+        "track_length_sec_median": 7.41,
+        "short_tracks": 13,
+        "interior_births": 57,
+        "interior_births_per_min": 34.89,
+        "interior_deaths": 58
+    },
+    "performance": {
+        "num_frames": 1283,
+        "warmup_frames": 10,
+        "wall_time_sec": 62.47,
+        "fps_end_to_end": 21.41,
+        "fps_pipeline": 21.82,
+        "stages": {
+            "preprocess": {
+                "mean_ms": 6.77,
+                "p50_ms": 6.0,
+                "p95_ms": 11.57
+            },
+            "inference": {
+                "mean_ms": 17.86,
+                "p50_ms": 16.68,
+                "p95_ms": 21.7
+            },
+            "postprocess": {
+                "mean_ms": 1.88,
+                "p50_ms": 1.75,
+                "p95_ms": 2.74
+            },
+            "tracking": {
+                "mean_ms": 17.48,
+                "p50_ms": 15.07,
+                "p95_ms": 25.2
+            },
+            "pipeline": {
+                "mean_ms": 43.99,
+                "p50_ms": 39.51,
+                "p95_ms": 58.99
+            },
+            "decode": {
+                "mean_ms": 1.83,
+                "p50_ms": 1.44,
+                "p95_ms": 3.94
+            },
+            "total": {
+                "mean_ms": 45.83,
+                "p50_ms": 41.03,
+                "p95_ms": 61.18
+            }
+        },
+        "cpu_percent_mean": 108.3,
+        "rss_mb_peak": 1728.0,
+        "gpu_backend": "nvml",
+        "gpu_util_percent_mean": 36.5,
+        "gpu_util_percent_max": 53.0,
+        "gpu_memory_mb_peak": 850.2,
+        "torch_cuda_max_allocated_mb": 201.7
+    },
+    "system": {
+        "os": "Linux 6.6.159+ (Linux-6.6.159+-x86_64-with-glibc2.39)",
+        "machine": "x86_64",
+        "macos_version": null,
+        "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+        "cpu_cores_physical": 1,
+        "cpu_cores_logical": 2,
+        "ram_gb": 12.67,
+        "gpu": {
+            "name": "Tesla T4",
+            "memory_gb": 14.56,
+            "cuda_version": "13.0",
+            "cudnn_version": 92900,
+            "driver_version": "580.82.07"
+        },
+        "python": "3.13.18",
+        "packages": {
+            "torch": "2.14.1+cu130",
+            "torchvision": "0.29.1+cu130",
+            "ultralytics": "8.4.231",
+            "opencv-python": "5.1.0.95",
+            "numpy": "2.4.6",
+            "scipy": "1.16.3",
+            "onnxruntime": null,
+            "lap": "0.5.14"
+        }
+    }
+}

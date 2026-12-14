@@ -1,0 +1,189 @@
+{
+    "gt_path": "/content/A3REID/data/annotations/test/square/gt.txt",
+    "annotated_frames": [
+        0,
+        600
+    ],
+    "detection": {
+        "iou_threshold": 0.5,
+        "tp": 14452,
+        "fp": 80,
+        "fn": 16,
+        "precision": 0.9945,
+        "recall": 0.9989,
+        "f1": 0.9967
+    },
+    "tracking": {
+        "iou_threshold": 0.5,
+        "num_frames": 600,
+        "duration_min": 0.668,
+        "num_gt_boxes": 14468,
+        "num_pred_boxes": 14532,
+        "num_gt_ids": 131,
+        "num_pred_ids": 132,
+        "mota": 0.9925,
+        "motp_iou": 0.9998,
+        "tp": 14452,
+        "fp": 80,
+        "fn": 16,
+        "precision": 0.9945,
+        "recall": 0.9989,
+        "id_switches": 12,
+        "id_switches_per_min": 17.976,
+        "fragmentations": 15,
+        "mostly_tracked": 131,
+        "mostly_lost": 0,
+        "id_switch_events": [
+            {
+                "frame_id": 182,
+                "gt_id": 58,
+                "previous_pred_id": 69,
+                "new_pred_id": 18,
+                "bbox": [
+                    881.45,
+                    820.97,
+                    904.18,
+                    870.17
+                ]
+            },
+            {
+                "frame_id": 183,
+                "gt_id": 58,
+                "previous_pred_id": 18,
+                "new_pred_id": 69,
+                "bbox": [
+                    874.05,
+                    806.18,
+                    897.89,
+                    865.39
+                ]
+            },
+            {
+                "frame_id": 191,
+                "gt_id": 58,
+                "previous_pred_id": 69,
+                "new_pred_id": 18,
+                "bbox": [
+                    861.04,
+                    832.46,
+                    880.29,
+                    878.68
+                ]
+            },
+            {
+                "frame_id": 192,
+                "gt_id": 58,
+                "previous_pred_id": 18,
+                "new_pred_id": 69,
+                "bbox": [
+                    852.47,
+                    815.04,
+                    870.54,
+                    855.39
+                ]
+            },
+            {
+                "frame_id": 193,
+                "gt_id": 58,
+                "previous_pred_id": 69,
+                "new_pred_id": 18,
+                "bbox": [
+                    856.4,
+                    837.41,
+                    876.06,
+                    879.1
+                ]
+            },
+            {
+                "frame_id": 194,
+                "gt_id": 58,
+                "previous_pred_id": 18,
+                "new_pred_id": 69,
+                "bbox": [
+                    846.68,
+                    817.21,
+                    866.86,
+                    862.57
+                ]
+            },
+            {
+                "frame_id": 264,
+                "gt_id": 18,
+                "previous_pred_id": 18,
+                "new_pred_id": 69,
+                "bbox": [
+                    693.14,
+                    886.22,
+                    713.3,
+                    939.12
+                ]
+            },
+            {
+                "frame_id": 264,
+                "gt_id": 58,
+                "previous_pred_id": 69,
+                "new_pred_id": 18,
+                "bbox": [
+                    700.86,
+                    924.04,
+                    721.78,
+                    973.16
+                ]
+            },
+            {
+                "frame_id": 265,
+                "gt_id": 18,
+                "previous_pred_id": 69,
+                "new_pred_id": 18,
+                "bbox": [
+                    698.94,
+                    916.39,
+                    720.29,
+                    967.0
+                ]
+            },
+            {
+                "frame_id": 265,
+                "gt_id": 58,
+                "previous_pred_id": 18,
+                "new_pred_id": 69,
+                "bbox": [
+                    691.46,
+                    894.91,
+                    712.96,
+                    944.04
+                ]
+            },
+            {
+                "frame_id": 304,
+                "gt_id": 18,
+                "previous_pred_id": 18,
+                "new_pred_id": 96,
+                "bbox": [
+                    616.8,
+                    948.28,
+                    638.45,
+                    984.3
+                ]
+            },
+            {
+                "frame_id": 305,
+                "gt_id": 18,
+                "previous_pred_id": 96,
+                "new_pred_id": 18,
+                "bbox": [
+                    607.14,
+                    980.93,
+                    635.22,
+                    1034.97
+                ]
+            }
+        ],
+        "idf1": 0.9963,
+        "idp": 0.9941,
+        "idr": 0.9985,
+        "idtp": 14446,
+        "idfp": 86,
+        "idfn": 22
+    }
+}

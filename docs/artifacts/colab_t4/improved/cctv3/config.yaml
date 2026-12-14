@@ -1,0 +1,15 @@
+name: improved
+seed: 0
+device: auto
+detector:
+  model: models/detection/yolo26s.pt
+  confidence: 0.1
+  iou_threshold: 0.7
+  imgsz: 1280
+  classes:
+  - 0
+tracker:
+  config: configs/trackers/botsort.yaml
+  overrides:
+    track_buffer: 90
+    new_track_thresh: 0.5

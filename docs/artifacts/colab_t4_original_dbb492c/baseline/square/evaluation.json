@@ -1,0 +1,705 @@
+{
+    "gt_path": "/content/A3REID/data/annotations/test/square/gt.txt",
+    "annotated_frames": [
+        0,
+        600
+    ],
+    "detection": {
+        "iou_threshold": 0.5,
+        "tp": 2948,
+        "fp": 697,
+        "fn": 11520,
+        "precision": 0.8088,
+        "recall": 0.2038,
+        "f1": 0.3255
+    },
+    "tracking": {
+        "iou_threshold": 0.5,
+        "num_frames": 600,
+        "duration_min": 0.668,
+        "num_gt_boxes": 14468,
+        "num_pred_boxes": 3645,
+        "num_gt_ids": 131,
+        "num_pred_ids": 66,
+        "mota": 0.1518,
+        "motp_iou": 0.7187,
+        "tp": 2948,
+        "fp": 697,
+        "fn": 11520,
+        "precision": 0.8088,
+        "recall": 0.2038,
+        "id_switches": 55,
+        "id_switches_per_min": 82.39,
+        "fragmentations": 235,
+        "mostly_tracked": 2,
+        "mostly_lost": 113,
+        "id_switch_events": [
+            {
+                "frame_id": 10,
+                "gt_id": 13,
+                "previous_pred_id": 4,
+                "new_pred_id": 19,
+                "bbox": [
+                    1601.07,
+                    985.72,
+                    1627.41,
+                    1030.75
+                ]
+            },
+            {
+                "frame_id": 20,
+                "gt_id": 22,
+                "previous_pred_id": 4,
+                "new_pred_id": 19,
+                "bbox": [
+                    1603.5,
+                    995.59,
+                    1623.72,
+                    1048.13
+                ]
+            },
+            {
+                "frame_id": 56,
+                "gt_id": 1,
+                "previous_pred_id": 1,
+                "new_pred_id": 134,
+                "bbox": [
+                    1732.96,
+                    899.91,
+                    1754.64,
+                    944.76
+                ]
+            },
+            {
+                "frame_id": 56,
+                "gt_id": 2,
+                "previous_pred_id": 5,
+                "new_pred_id": 1,
+                "bbox": [
+                    1755.68,
+                    894.68,
+                    1776.14,
+                    951.17
+                ]
+            },
+            {
+                "frame_id": 58,
+                "gt_id": 2,
+                "previous_pred_id": 1,
+                "new_pred_id": 5,
+                "bbox": [
+                    1751.53,
+                    892.64,
+                    1773.93,
+                    947.55
+                ]
+            },
+            {
+                "frame_id": 76,
+                "gt_id": 1,
+                "previous_pred_id": 134,
+                "new_pred_id": 5,
+                "bbox": [
+                    1707.91,
+                    871.94,
+                    1729.7,
+                    921.16
+                ]
+            },
+            {
+                "frame_id": 94,
+                "gt_id": 1,
+                "previous_pred_id": 5,
+                "new_pred_id": 171,
+                "bbox": [
+                    1684.59,
+                    847.83,
+                    1705.82,
+                    897.46
+                ]
+            },
+            {
+                "frame_id": 114,
+                "gt_id": 1,
+                "previous_pred_id": 171,
+                "new_pred_id": 5,
+                "bbox": [
+                    1659.66,
+                    822.6,
+                    1680.38,
+                    868.17
+                ]
+            },
+            {
+                "frame_id": 118,
+                "gt_id": 2,
+                "previous_pred_id": 5,
+                "new_pred_id": 214,
+                "bbox": [
+                    1673.49,
+                    816.59,
+                    1696.22,
+                    866.98
+                ]
+            },
+            {
+                "frame_id": 124,
+                "gt_id": 2,
+                "previous_pred_id": 214,
+                "new_pred_id": 5,
+                "bbox": [
+                    1668.35,
+                    808.54,
+                    1688.36,
+                    858.94
+                ]
+            },
+            {
+                "frame_id": 126,
+                "gt_id": 27,
+                "previous_pred_id": 153,
+                "new_pred_id": 222,
+                "bbox": [
+                    1283.56,
+                    711.61,
+                    1299.56,
+                    753.61
+                ]
+            },
+            {
+                "frame_id": 130,
+                "gt_id": 3,
+                "previous_pred_id": 2,
+                "new_pred_id": 230,
+                "bbox": [
+                    1096.54,
+                    630.52,
+                    1109.34,
+                    669.3
+                ]
+            },
+            {
+                "frame_id": 159,
+                "gt_id": 17,
+                "previous_pred_id": 66,
+                "new_pred_id": 276,
+                "bbox": [
+                    1363.53,
+                    808.33,
+                    1382.36,
+                    850.73
+                ]
+            },
+            {
+                "frame_id": 166,
+                "gt_id": 5,
+                "previous_pred_id": 216,
+                "new_pred_id": 286,
+                "bbox": [
+                    1522.33,
+                    913.57,
+                    1539.64,
+                    962.1
+                ]
+            },
+            {
+                "frame_id": 193,
+                "gt_id": 1,
+                "previous_pred_id": 5,
+                "new_pred_id": 331,
+                "bbox": [
+                    1591.83,
+                    733.75,
+                    1610.02,
+                    776.84
+                ]
+            },
+            {
+                "frame_id": 194,
+                "gt_id": 2,
+                "previous_pred_id": 5,
+                "new_pred_id": 333,
+                "bbox": [
+                    1611.17,
+                    730.96,
+                    1629.95,
+                    780.41
+                ]
+            },
+            {
+                "frame_id": 204,
+                "gt_id": 2,
+                "previous_pred_id": 333,
+                "new_pred_id": 331,
+                "bbox": [
+                    1598.36,
+                    721.03,
+                    1618.33,
+                    768.42
+                ]
+            },
+            {
+                "frame_id": 204,
+                "gt_id": 9,
+                "previous_pred_id": 3,
+                "new_pred_id": 353,
+                "bbox": [
+                    1658.75,
+                    727.89,
+                    1677.61,
+                    770.41
+                ]
+            },
+            {
+                "frame_id": 217,
+                "gt_id": 11,
+                "previous_pred_id": 3,
+                "new_pred_id": 368,
+                "bbox": [
+                    1703.03,
+                    731.17,
+                    1721.66,
+                    773.85
+                ]
+            },
+            {
+                "frame_id": 226,
+                "gt_id": 2,
+                "previous_pred_id": 331,
+                "new_pred_id": 333,
+                "bbox": [
+                    1576.01,
+                    699.49,
+                    1595.24,
+                    745.04
+                ]
+            },
+            {
+                "frame_id": 226,
+                "gt_id": 9,
+                "previous_pred_id": 353,
+                "new_pred_id": 368,
+                "bbox": [
+                    1702.05,
+                    736.1,
+                    1719.77,
+                    778.18
+                ]
+            },
+            {
+                "frame_id": 231,
+                "gt_id": 2,
+                "previous_pred_id": 333,
+                "new_pred_id": 331,
+                "bbox": [
+                    1573.96,
+                    694.33,
+                    1593.19,
+                    741.16
+                ]
+            },
+            {
+                "frame_id": 232,
+                "gt_id": 40,
+                "previous_pred_id": 159,
+                "new_pred_id": 387,
+                "bbox": [
+                    1618.7,
+                    703.87,
+                    1638.12,
+                    749.2
+                ]
+            },
+            {
+                "frame_id": 240,
+                "gt_id": 2,
+                "previous_pred_id": 331,
+                "new_pred_id": 333,
+                "bbox": [
+                    1566.46,
+                    685.03,
+                    1585.14,
+                    728.83
+                ]
+            },
+            {
+                "frame_id": 241,
+                "gt_id": 20,
+                "previous_pred_id": 237,
+                "new_pred_id": 403,
+                "bbox": [
+                    714.05,
+                    784.7,
+                    732.76,
+                    829.85
+                ]
+            },
+            {
+                "frame_id": 243,
+                "gt_id": 1,
+                "previous_pred_id": 331,
+                "new_pred_id": 408,
+                "bbox": [
+                    1545.97,
+                    683.0,
+                    1562.89,
+                    725.96
+                ]
+            },
+            {
+                "frame_id": 280,
+                "gt_id": 1,
+                "previous_pred_id": 408,
+                "new_pred_id": 333,
+                "bbox": [
+                    1520.02,
+                    646.27,
+                    1538.82,
+                    691.7
+                ]
+            },
+            {
+                "frame_id": 296,
+                "gt_id": 43,
+                "previous_pred_id": 292,
+                "new_pred_id": 479,
+                "bbox": [
+                    1286.23,
+                    737.48,
+                    1306.93,
+                    803.84
+                ]
+            },
+            {
+                "frame_id": 297,
+                "gt_id": 58,
+                "previous_pred_id": 265,
+                "new_pred_id": 487,
+                "bbox": [
+                    626.19,
+                    942.98,
+                    653.9,
+                    1017.75
+                ]
+            },
+            {
+                "frame_id": 306,
+                "gt_id": 36,
+                "previous_pred_id": 312,
+                "new_pred_id": 447,
+                "bbox": [
+                    1421.07,
+                    838.72,
+                    1437.73,
+                    889.27
+                ]
+            },
+            {
+                "frame_id": 323,
+                "gt_id": 70,
+                "previous_pred_id": 544,
+                "new_pred_id": 551,
+                "bbox": [
+                    1315.47,
+                    639.2,
+                    1332.81,
+                    685.94
+                ]
+            },
+            {
+                "frame_id": 342,
+                "gt_id": 47,
+                "previous_pred_id": 447,
+                "new_pred_id": 593,
+                "bbox": [
+                    1462.37,
+                    879.56,
+                    1484.49,
+                    934.12
+                ]
+            },
+            {
+                "frame_id": 346,
+                "gt_id": 47,
+                "previous_pred_id": 593,
+                "new_pred_id": 447,
+                "bbox": [
+                    1466.85,
+                    888.01,
+                    1488.77,
+                    939.33
+                ]
+            },
+            {
+                "frame_id": 350,
+                "gt_id": 70,
+                "previous_pred_id": 551,
+                "new_pred_id": 572,
+                "bbox": [
+                    1352.61,
+                    659.84,
+                    1371.49,
+                    710.1
+                ]
+            },
+            {
+                "frame_id": 353,
+                "gt_id": 32,
+                "previous_pred_id": 528,
+                "new_pred_id": 593,
+                "bbox": [
+                    1502.07,
+                    892.81,
+                    1518.17,
+                    936.02
+                ]
+            },
+            {
+                "frame_id": 357,
+                "gt_id": 43,
+                "previous_pred_id": 479,
+                "new_pred_id": 625,
+                "bbox": [
+                    1151.29,
+                    749.98,
+                    1174.57,
+                    817.5
+                ]
+            },
+            {
+                "frame_id": 366,
+                "gt_id": 73,
+                "previous_pred_id": 572,
+                "new_pred_id": 551,
+                "bbox": [
+                    1399.79,
+                    670.88,
+                    1415.23,
+                    715.56
+                ]
+            },
+            {
+                "frame_id": 373,
+                "gt_id": 32,
+                "previous_pred_id": 593,
+                "new_pred_id": 644,
+                "bbox": [
+                    1529.29,
+                    916.36,
+                    1546.6,
+                    958.48
+                ]
+            },
+            {
+                "frame_id": 374,
+                "gt_id": 43,
+                "previous_pred_id": 625,
+                "new_pred_id": 646,
+                "bbox": [
+                    1114.43,
+                    755.74,
+                    1137.83,
+                    822.53
+                ]
+            },
+            {
+                "frame_id": 392,
+                "gt_id": 43,
+                "previous_pred_id": 646,
+                "new_pred_id": 666,
+                "bbox": [
+                    1076.48,
+                    767.77,
+                    1101.06,
+                    829.35
+                ]
+            },
+            {
+                "frame_id": 393,
+                "gt_id": 47,
+                "previous_pred_id": 447,
+                "new_pred_id": 644,
+                "bbox": [
+                    1527.6,
+                    942.78,
+                    1554.08,
+                    1004.22
+                ]
+            },
+            {
+                "frame_id": 402,
+                "gt_id": 47,
+                "previous_pred_id": 644,
+                "new_pred_id": 447,
+                "bbox": [
+                    1547.58,
+                    957.03,
+                    1566.72,
+                    1002.96
+                ]
+            },
+            {
+                "frame_id": 405,
+                "gt_id": 73,
+                "previous_pred_id": 551,
+                "new_pred_id": 685,
+                "bbox": [
+                    1446.61,
+                    705.52,
+                    1462.86,
+                    749.6
+                ]
+            },
+            {
+                "frame_id": 407,
+                "gt_id": 47,
+                "previous_pred_id": 447,
+                "new_pred_id": 644,
+                "bbox": [
+                    1552.26,
+                    963.86,
+                    1576.52,
+                    1019.3
+                ]
+            },
+            {
+                "frame_id": 413,
+                "gt_id": 67,
+                "previous_pred_id": 391,
+                "new_pred_id": 695,
+                "bbox": [
+                    1587.3,
+                    894.43,
+                    1610.77,
+                    946.81
+                ]
+            },
+            {
+                "frame_id": 420,
+                "gt_id": 73,
+                "previous_pred_id": 685,
+                "new_pred_id": 699,
+                "bbox": [
+                    1466.72,
+                    718.6,
+                    1482.4,
+                    763.77
+                ]
+            },
+            {
+                "frame_id": 451,
+                "gt_id": 47,
+                "previous_pred_id": 644,
+                "new_pred_id": 729,
+                "bbox": [
+                    1619.04,
+                    1015.35,
+                    1644.51,
+                    1070.22
+                ]
+            },
+            {
+                "frame_id": 455,
+                "gt_id": 43,
+                "previous_pred_id": 666,
+                "new_pred_id": 737,
+                "bbox": [
+                    941.9,
+                    782.11,
+                    961.49,
+                    847.9
+                ]
+            },
+            {
+                "frame_id": 497,
+                "gt_id": 84,
+                "previous_pred_id": 720,
+                "new_pred_id": 793,
+                "bbox": [
+                    1271.9,
+                    713.53,
+                    1288.84,
+                    754.22
+                ]
+            },
+            {
+                "frame_id": 506,
+                "gt_id": 65,
+                "previous_pred_id": 385,
+                "new_pred_id": 805,
+                "bbox": [
+                    1447.73,
+                    777.5,
+                    1466.04,
+                    821.23
+                ]
+            },
+            {
+                "frame_id": 515,
+                "gt_id": 65,
+                "previous_pred_id": 805,
+                "new_pred_id": 813,
+                "bbox": [
+                    1437.65,
+                    768.54,
+                    1454.04,
+                    811.99
+                ]
+            },
+            {
+                "frame_id": 518,
+                "gt_id": 70,
+                "previous_pred_id": 572,
+                "new_pred_id": 804,
+                "bbox": [
+                    1579.29,
+                    818.06,
+                    1597.25,
+                    875.72
+                ]
+            },
+            {
+                "frame_id": 534,
+                "gt_id": 70,
+                "previous_pred_id": 804,
+                "new_pred_id": 572,
+                "bbox": [
+                    1602.31,
+                    834.72,
+                    1620.36,
+                    894.59
+                ]
+            },
+            {
+                "frame_id": 579,
+                "gt_id": 84,
+                "previous_pred_id": 793,
+                "new_pred_id": 756,
+                "bbox": [
+                    1366.93,
+                    798.54,
+                    1384.53,
+                    846.29
+                ]
+            },
+            {
+                "frame_id": 598,
+                "gt_id": 88,
+                "previous_pred_id": 756,
+                "new_pred_id": 916,
+                "bbox": [
+                    1421.47,
+                    813.49,
+                    1438.6,
+                    858.31
+                ]
+            }
+        ],
+        "idf1": 0.2204,
+        "idp": 0.5476,
+        "idr": 0.138,
+        "idtp": 1996,
+        "idfp": 1649,
+        "idfn": 12472
+    }
+}
