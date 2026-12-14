@@ -1,0 +1,148 @@
+[h264 @ 0x76e94a1880] error while decoding MB 105 66, bytestream -12
+[h264 @ 0x76e94a1880] cabac decode of qscale diff failed at 7 34
+[h264 @ 0x76e94a1880] error while decoding MB 7 34, bytestream 193908
+[h264 @ 0x76e94a0e00] cabac decode of qscale diff failed at 68 6
+[h264 @ 0x76e94a0e00] error while decoding MB 68 6, bytestream 29067
+[h264 @ 0x76e94a1500] left block unavailable for requested intra4x4 mode -1
+[h264 @ 0x76e94a1500] error while decoding MB 0 25, bytestream 21930
+[h264 @ 0x76e94a2a00] cabac decode of qscale diff failed at 70 65
+[h264 @ 0x76e94a2a00] error while decoding MB 70 65, bytestream 10740
+[h264 @ 0x76e94a1c00] cabac decode of qscale diff failed at 103 51
+[h264 @ 0x76e94a1c00] error while decoding MB 103 51, bytestream 6738
+[h264 @ 0x76e94a2a00] error while decoding MB 37 64, bytestream -10
+[h264 @ 0x76e94a1c00] cabac decode of qscale diff failed at 96 29
+[h264 @ 0x76e94a1c00] error while decoding MB 96 29, bytestream 224472
+[h264 @ 0x76e94a2d80] left block unavailable for requested intra mode
+[h264 @ 0x76e94a2d80] error while decoding MB 0 30, bytestream 217445
+[h264 @ 0x76e94a0e00] left block unavailable for requested intra mode
+[h264 @ 0x76e94a0e00] error while decoding MB 0 5, bytestream 366038
+[h264 @ 0x76e94a1180] cabac decode of qscale diff failed at 81 24
+[h264 @ 0x76e94a1180] error while decoding MB 81 24, bytestream 22188
+[h264 @ 0x76e94a2680] cabac decode of qscale diff failed at 106 50
+[h264 @ 0x76e94a2680] error while decoding MB 106 50, bytestream 9129
+[h264 @ 0x76e94a2300] cabac decode of qscale diff failed at 88 27
+[h264 @ 0x76e94a2300] error while decoding MB 88 27, bytestream 207227
+[h264 @ 0x76e94a2300] left block unavailable for requested intra mode
+[h264 @ 0x76e94a2300] error while decoding MB 0 19, bytestream 257485
+[h264 @ 0x76e94a2680] cabac decode of qscale diff failed at 100 44
+[h264 @ 0x76e94a2680] error while decoding MB 100 44, bytestream 12107
+[h264 @ 0x76e9424000] error while decoding MB 105 66, bytestream -12
+[h264 @ 0x76e9424000] cabac decode of qscale diff failed at 7 34
+[h264 @ 0x76e9424000] error while decoding MB 7 34, bytestream 193908
+[h264 @ 0x76e92a6300] cabac decode of qscale diff failed at 68 6
+[h264 @ 0x76e92a6300] error while decoding MB 68 6, bytestream 29067
+[h264 @ 0x76e9426300] left block unavailable for requested intra4x4 mode -1
+[h264 @ 0x76e9426300] error while decoding MB 0 25, bytestream 21930
+[h264 @ 0x76e9427480] cabac decode of qscale diff failed at 70 65
+[h264 @ 0x76e9427480] error while decoding MB 70 65, bytestream 10740
+[h264 @ 0x76e9425c00] cabac decode of qscale diff failed at 103 51
+[h264 @ 0x76e9425c00] error while decoding MB 103 51, bytestream 6738
+[h264 @ 0x76e9427480] error while decoding MB 37 64, bytestream -10
+[h264 @ 0x76e9425c00] cabac decode of qscale diff failed at 96 29
+[h264 @ 0x76e9425c00] error while decoding MB 96 29, bytestream 224472
+[h264 @ 0x76e9427800] left block unavailable for requested intra mode
+[h264 @ 0x76e9427800] error while decoding MB 0 30, bytestream 217445
+[h264 @ 0x76e92a6300] left block unavailable for requested intra mode
+[h264 @ 0x76e92a6300] error while decoding MB 0 5, bytestream 366038
+[h264 @ 0x76e92a7b80] cabac decode of qscale diff failed at 81 24
+[h264 @ 0x76e92a7b80] error while decoding MB 81 24, bytestream 22188
+[h264 @ 0x76e9426a00] cabac decode of qscale diff failed at 106 50
+[h264 @ 0x76e9426a00] error while decoding MB 106 50, bytestream 9129
+[h264 @ 0x76e9426680] cabac decode of qscale diff failed at 88 27
+[h264 @ 0x76e9426680] error while decoding MB 88 27, bytestream 207227
+[h264 @ 0x76e9426680] left block unavailable for requested intra mode
+[h264 @ 0x76e9426680] error while decoding MB 0 19, bytestream 257485
+[h264 @ 0x76e9426a00] cabac decode of qscale diff failed at 100 44
+[h264 @ 0x76e9426a00] error while decoding MB 100 44, bytestream 12107
+[h264 @ 0x76e9424000] error while decoding MB 105 66, bytestream -12
+[h264 @ 0x76e9424000] cabac decode of qscale diff failed at 7 34
+[h264 @ 0x76e9424000] error while decoding MB 7 34, bytestream 193908
+[h264 @ 0x76e94a2300] cabac decode of qscale diff failed at 68 6
+[h264 @ 0x76e94a2300] error while decoding MB 68 6, bytestream 29067
+[h264 @ 0x76e9426300] left block unavailable for requested intra4x4 mode -1
+[h264 @ 0x76e9426300] error while decoding MB 0 25, bytestream 21930
+[h264 @ 0x76e9427480] cabac decode of qscale diff failed at 70 65
+[h264 @ 0x76e9427480] error while decoding MB 70 65, bytestream 10740
+[h264 @ 0x76e9425c00] cabac decode of qscale diff failed at 103 51
+[h264 @ 0x76e9425c00] error while decoding MB 103 51, bytestream 6738
+[h264 @ 0x76e9427480] error while decoding MB 37 64, bytestream -10
+[h264 @ 0x76e9425c00] cabac decode of qscale diff failed at 96 29
+[h264 @ 0x76e9425c00] error while decoding MB 96 29, bytestream 224472
+[h264 @ 0x76e9427800] left block unavailable for requested intra mode
+[h264 @ 0x76e9427800] error while decoding MB 0 30, bytestream 217445
+[h264 @ 0x76e94a2300] left block unavailable for requested intra mode
+[h264 @ 0x76e94a2300] error while decoding MB 0 5, bytestream 366038
+[h264 @ 0x76e94a1500] cabac decode of qscale diff failed at 81 24
+[h264 @ 0x76e94a1500] error while decoding MB 81 24, bytestream 22188
+[h264 @ 0x76e9426a00] cabac decode of qscale diff failed at 106 50
+[h264 @ 0x76e9426a00] error while decoding MB 106 50, bytestream 9129
+[h264 @ 0x76e9426680] cabac decode of qscale diff failed at 88 27
+[h264 @ 0x76e9426680] error while decoding MB 88 27, bytestream 207227
+[h264 @ 0x76e9426680] left block unavailable for requested intra mode
+[h264 @ 0x76e9426680] error while decoding MB 0 19, bytestream 257485
+[h264 @ 0x76e9426a00] cabac decode of qscale diff failed at 100 44
+[h264 @ 0x76e9426a00] error while decoding MB 100 44, bytestream 12107
+[h264 @ 0x76e9427480] error while decoding MB 105 66, bytestream -12
+[h264 @ 0x76e9427480] cabac decode of qscale diff failed at 7 34
+[h264 @ 0x76e9427480] error while decoding MB 7 34, bytestream 193908
+[h264 @ 0x76e94a1500] cabac decode of qscale diff failed at 68 6
+[h264 @ 0x76e94a1500] error while decoding MB 68 6, bytestream 29067
+[h264 @ 0x76e9427800] left block unavailable for requested intra4x4 mode -1
+[h264 @ 0x76e9427800] error while decoding MB 0 25, bytestream 21930
+[h264 @ 0x76e9427100] cabac decode of qscale diff failed at 70 65
+[h264 @ 0x76e9427100] error while decoding MB 70 65, bytestream 10740
+[h264 @ 0x76e9426a00] cabac decode of qscale diff failed at 103 51
+[h264 @ 0x76e9426a00] error while decoding MB 103 51, bytestream 6738
+[h264 @ 0x76e9427100] error while decoding MB 37 64, bytestream -10
+[h264 @ 0x76e9426a00] cabac decode of qscale diff failed at 96 29
+[h264 @ 0x76e9426a00] error while decoding MB 96 29, bytestream 224472
+[h264 @ 0x76e9424700] left block unavailable for requested intra mode
+[h264 @ 0x76e9424700] error while decoding MB 0 30, bytestream 217445
+[h264 @ 0x76e94a1500] left block unavailable for requested intra mode
+[h264 @ 0x76e94a1500] error while decoding MB 0 5, bytestream 366038
+[h264 @ 0x76e9424e00] cabac decode of qscale diff failed at 81 24
+[h264 @ 0x76e9424e00] error while decoding MB 81 24, bytestream 22188
+[h264 @ 0x76e9425c00] cabac decode of qscale diff failed at 106 50
+[h264 @ 0x76e9425c00] error while decoding MB 106 50, bytestream 9129
+[h264 @ 0x76e9424380] cabac decode of qscale diff failed at 88 27
+[h264 @ 0x76e9424380] error while decoding MB 88 27, bytestream 207227
+[h264 @ 0x76e9424380] left block unavailable for requested intra mode
+[h264 @ 0x76e9424380] error while decoding MB 0 19, bytestream 257485
+[h264 @ 0x76e9425c00] cabac decode of qscale diff failed at 100 44
+[h264 @ 0x76e9425c00] error while decoding MB 100 44, bytestream 12107
+Running e0_baseline on cctv3
+  ids=187  interior_births/min=86.93  fps=96.4  idf1=n/a (no GT)
+Running e0_baseline on square
+  ids=564  interior_births/min=100.2  fps=90.42  idf1=n/a (no GT)
+Running e1_detector_s on cctv3
+  ids=211  interior_births/min=101.62  fps=67.52  idf1=n/a (no GT)
+Running e1_detector_s on square
+  ids=941  interior_births/min=168.4  fps=64.61  idf1=n/a (no GT)
+Running e2_imgsz_1280 on cctv3
+  ids=196  interior_births/min=96.11  fps=29.28  idf1=n/a (no GT)
+Running e2_imgsz_1280 on square
+  ids=1583  interior_births/min=287.4  fps=29.9  idf1=n/a (no GT)
+Running e3_botsort on cctv3
+  ids=174  interior_births/min=82.64  fps=26.75  idf1=n/a (no GT)
+Running e3_botsort on square
+  ids=1502  interior_births/min=272.8  fps=17.17  idf1=n/a (no GT)
+Running e4_botsort_reid on cctv3
+Loading /Users/TrungVu/code/A3_Person_ReID/models/reid/yolo26s-reid.onnx for ONNX Runtime inference...
+2026-12-14 14:56:39.089 Python[33366:1685183] 2026-12-14 14:56:39.089384 [W:onnxruntime:, coreml_execution_provider.cc:141 GetCapability] CoreMLExecutionProvider::GetCapability, number of partitions supported by CoreML: 2 number of nodes in the graph: 195 number of nodes supported by CoreML: 14
+Using ONNX Runtime 1.32.0 with CoreMLExecutionProvider
+  ids=226  interior_births/min=110.19  fps=2.65  idf1=n/a (no GT)
+Running e4_botsort_reid on square
+Loading /Users/TrungVu/code/A3_Person_ReID/models/reid/yolo26s-reid.onnx for ONNX Runtime inference...
+2026-12-14 15:04:44.676 Python[33366:1685183] 2026-12-14 15:04:44.675018 [W:onnxruntime:, coreml_execution_provider.cc:141 GetCapability] CoreMLExecutionProvider::GetCapability, number of partitions supported by CoreML: 2 number of nodes in the graph: 195 number of nodes supported by CoreML: 14
+Using ONNX Runtime 1.32.0 with CoreMLExecutionProvider
+[h264 @ 0x76e54d2300] error while decoding MB 105 66, bytestream -12
+[h264 @ 0x76e54d2300] cabac decode of qscale diff failed at 7 34
+[h264 @ 0x76e54d2300] error while decoding MB 7 34, bytestream 193908
+[h264 @ 0x76e54d2d80] cabac decode of qscale diff failed at 68 6
+[h264 @ 0x76e54d2d80] error while decoding MB 68 6, bytestream 29067
+[h264 @ 0x76e54d2680] left block unavailable for requested intra4x4 mode -1
+[h264 @ 0x76e54d2680] error while decoding MB 0 25, bytestream 21930
+[h264 @ 0x76e54d1180] cabac decode of qscale diff failed at 70 65
+[h264 @ 0x76e54d1180] error while decoding MB 70 65, bytestream 10740
+[h264 @ 0x76e54d1f80] cabac decode of qscale diff failed at 103 51
+[h264 @ 0x76e54d1f80] error while decoding MB 103 51, bytestream 6738

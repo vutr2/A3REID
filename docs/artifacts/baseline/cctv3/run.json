@@ -1,0 +1,111 @@
+{
+    "created_at": "2026-12-14T08:28:39+00:00",
+    "config_name": "baseline",
+    "video": "cctv3.mp4",
+    "video_sha256": "dc5f8818e969e12ad44b4b6a598a400f5c72df5f0ad6d904c1917229a8b5549c",
+    "detector_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+    "tracker_yaml": "tracker.yaml",
+    "reid_model": null,
+    "device": "mps",
+    "frames_processed": 1283,
+    "video_metadata": {
+        "filename": "cctv3.mp4",
+        "width": 1270,
+        "height": 720,
+        "fps": 13.09,
+        "frame_count": 1283,
+        "duration_sec": 97.99,
+        "size_mb": 28.06
+    },
+    "track_stats": {
+        "num_frames": 1283,
+        "duration_min": 1.634,
+        "num_boxes": 11970,
+        "boxes_per_frame": 9.33,
+        "num_ids": 187,
+        "ids_per_min": 114.47,
+        "track_length_sec_mean": 5.16,
+        "track_length_sec_median": 1.76,
+        "short_tracks": 77,
+        "interior_births": 142,
+        "interior_births_per_min": 86.93,
+        "interior_deaths": 146
+    },
+    "performance": {
+        "num_frames": 1283,
+        "warmup_frames": 10,
+        "wall_time_sec": 20.03,
+        "fps_end_to_end": 67.99,
+        "fps_pipeline": 71.53,
+        "stages": {
+            "preprocess": {
+                "mean_ms": 0.36,
+                "p50_ms": 0.33,
+                "p95_ms": 0.48
+            },
+            "inference": {
+                "mean_ms": 3.5,
+                "p50_ms": 3.28,
+                "p95_ms": 4.1
+            },
+            "postprocess": {
+                "mean_ms": 8.47,
+                "p50_ms": 8.46,
+                "p95_ms": 9.53
+            },
+            "tracking": {
+                "mean_ms": 1.28,
+                "p50_ms": 1.2,
+                "p95_ms": 1.61
+            },
+            "pipeline": {
+                "mean_ms": 13.61,
+                "p50_ms": 13.25,
+                "p95_ms": 16.28
+            },
+            "decode": {
+                "mean_ms": 0.36,
+                "p50_ms": 0.34,
+                "p95_ms": 0.51
+            },
+            "total": {
+                "mean_ms": 13.98,
+                "p50_ms": 13.59,
+                "p95_ms": 16.87
+            }
+        },
+        "cpu_percent_mean": 63.2,
+        "rss_mb_peak": 623.6,
+        "gpu_backend": "ioreg",
+        "gpu_util_percent_mean": 58.0,
+        "gpu_util_percent_max": 64.0,
+        "gpu_memory_mb_peak": 516.9,
+        "torch_mps_driver_allocated_mb": 60.7
+    },
+    "system": {
+        "os": "Darwin 27.2.0 (macOS-27.2.1-arm64-arm-64bit-Mach-O)",
+        "machine": "Mac17,2",
+        "macos_version": "27.2.1",
+        "cpu": "Apple M5",
+        "cpu_cores_physical": 10,
+        "cpu_cores_logical": 10,
+        "ram_gb": 16.0,
+        "gpu": {
+            "name": "Apple M5 integrated GPU, 10 cores (Metal / MPS)",
+            "memory_gb": "shared with system RAM",
+            "cuda_version": null,
+            "driver_version": "Metal (macOS 27.2.1)"
+        },
+        "python": "3.14.4",
+        "packages": {
+            "torch": "2.15.0",
+            "torchvision": "0.29.2",
+            "ultralytics": "8.4.231",
+            "opencv-python": "5.1.0.95",
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "onnxruntime": "1.32.0",
+            "lap": "0.5.14"
+        }
+    }
+}

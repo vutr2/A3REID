@@ -1,0 +1,8 @@
+Running t5_botsort_no_reid on cctv3
+  ids=89  interior_births/min=37.34  fps=21.08  idf1=n/a (no GT)
+Running t6_reid_strict on cctv3
+Loading /Users/TrungVu/code/A3_Person_ReID/models/reid/yolo26s-reid.onnx for ONNX Runtime inference...
+2026-12-14 15:21:11.704 Python[43322:1802003] 2026-12-14 15:21:11.702329 [W:onnxruntime:, coreml_execution_provider.cc:141 GetCapability] CoreMLExecutionProvider::GetCapability, number of partitions supported by CoreML: 2 number of nodes in the graph: 195 number of nodes supported by CoreML: 14
+Using ONNX Runtime 1.32.0 with CoreMLExecutionProvider
+  ids=94  interior_births/min=40.4  fps=3.67  idf1=n/a (no GT)
+Saved summary to: results/tuning/summary.csv

@@ -1,0 +1,16 @@
+name: t1_proximity_02
+seed: 0
+device: auto
+detector:
+  model: models/detection/yolo26s.pt
+  confidence: 0.1
+  iou_threshold: 0.7
+  imgsz: 1280
+  classes:
+  - 0
+tracker:
+  config: configs/trackers/botsort_reid.yaml
+  overrides:
+    proximity_thresh: 0.2
+description: use appearance when IoU >= 0.2 (default 0.5) so ReID can re-attach people
+  who moved

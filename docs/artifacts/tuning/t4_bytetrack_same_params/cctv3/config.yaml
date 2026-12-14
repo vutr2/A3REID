@@ -1,0 +1,17 @@
+name: t4_bytetrack_same_params
+seed: 0
+device: auto
+detector:
+  model: models/detection/yolo26s.pt
+  confidence: 0.1
+  iou_threshold: 0.7
+  imgsz: 1280
+  classes:
+  - 0
+tracker:
+  config: configs/trackers/bytetrack.yaml
+  overrides:
+    track_buffer: 90
+    new_track_thresh: 0.5
+description: t3 settings without ReID / GMC (ByteTrack) - isolates the effect of the
+  appearance model

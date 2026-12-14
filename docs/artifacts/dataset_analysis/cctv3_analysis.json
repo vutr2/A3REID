@@ -1,0 +1,21 @@
+{
+    "filename": "cctv3.mp4",
+    "width": 1270,
+    "height": 720,
+    "fps": 13.09,
+    "frame_count": 1283,
+    "duration_sec": 97.99,
+    "size_mb": 28.06,
+    "sha256": "dc5f8818e969e12ad44b4b6a598a400f5c72df5f0ad6d904c1917229a8b5549c",
+    "sampled_frames": [
+        0,
+        183,
+        366,
+        549,
+        733,
+        916,
+        1099,
+        1282
+    ],
+    "contact_sheet": "cctv3_contact_sheet.jpg"
+}

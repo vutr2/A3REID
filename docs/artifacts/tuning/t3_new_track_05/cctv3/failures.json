@@ -1,0 +1,904 @@
+{
+    "source": "proxy",
+    "num_events": 29,
+    "events_per_min": 17.75,
+    "cause_counts": {
+        "occlusion": 25,
+        "small_target": 0,
+        "weak_detection": 3,
+        "long_gap": 0,
+        "appearance_or_motion_change": 1
+    },
+    "flag_counts": {
+        "occlusion": 25,
+        "small_target": 0,
+        "weak_detection": 18,
+        "long_gap": 0
+    },
+    "images": [
+        "00_occlusion_f82_id7to22.jpg",
+        "01_occlusion_f94_id17to25.jpg",
+        "02_occlusion_f141_id30to35.jpg",
+        "03_occlusion_f277_id31to55.jpg",
+        "04_occlusion_f318_id40to65.jpg",
+        "05_occlusion_f453_id72to79.jpg",
+        "06_occlusion_f498_id41to85.jpg",
+        "07_occlusion_f675_id95to98.jpg",
+        "08_occlusion_f781_id110to113.jpg",
+        "09_occlusion_f806_id107to118.jpg",
+        "10_weak_detection_f1135_id79to141.jpg",
+        "11_occlusion_f1255_id104to156.jpg"
+    ],
+    "events": [
+        {
+            "source": "proxy",
+            "old_id": 7,
+            "new_id": 22,
+            "before_frame": 65,
+            "after_frame": 82,
+            "gap_frames": 17,
+            "distance_px": 100.3,
+            "before_bbox": [
+                719.27,
+                413.28,
+                910.42,
+                684.8499999999999
+            ],
+            "after_bbox": [
+                743.44,
+                352.01,
+                825.1500000000001,
+                555.04
+            ],
+            "before_confidence": 0.536,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": false,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.99
+        },
+        {
+            "source": "proxy",
+            "old_id": 21,
+            "new_id": 23,
+            "before_frame": 74,
+            "after_frame": 85,
+            "gap_frames": 11,
+            "distance_px": 14.5,
+            "before_bbox": [
+                189.04,
+                67.45,
+                244.14,
+                226.14
+            ],
+            "after_bbox": [
+                174.14,
+                78.23,
+                230.57999999999998,
+                220.49
+            ],
+            "before_confidence": 0.186,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.77
+        },
+        {
+            "source": "proxy",
+            "old_id": 19,
+            "new_id": 24,
+            "before_frame": 88,
+            "after_frame": 93,
+            "gap_frames": 5,
+            "distance_px": 137.0,
+            "before_bbox": [
+                209.36,
+                73.35,
+                247.32000000000002,
+                180.78
+            ],
+            "after_bbox": [
+                329.02,
+                22.58,
+                393.46999999999997,
+                164.75
+            ],
+            "before_confidence": 0.543,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": false,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.99
+        },
+        {
+            "source": "proxy",
+            "old_id": 17,
+            "new_id": 25,
+            "before_frame": 73,
+            "after_frame": 94,
+            "gap_frames": 21,
+            "distance_px": 23.5,
+            "before_bbox": [
+                268.44,
+                30.48,
+                311.15999999999997,
+                95.0
+            ],
+            "after_bbox": [
+                294.65,
+                25.37,
+                328.78999999999996,
+                83.36
+            ],
+            "before_confidence": 0.224,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.4
+        },
+        {
+            "source": "proxy",
+            "old_id": 25,
+            "new_id": 27,
+            "before_frame": 99,
+            "after_frame": 106,
+            "gap_frames": 7,
+            "distance_px": 103.5,
+            "before_bbox": [
+                284.79,
+                26.34,
+                326.29,
+                132.74
+            ],
+            "after_bbox": [
+                346.85,
+                69.79,
+                422.71000000000004,
+                222.54000000000002
+            ],
+            "before_confidence": 0.459,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": false,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.95
+        },
+        {
+            "source": "proxy",
+            "old_id": 30,
+            "new_id": 35,
+            "before_frame": 134,
+            "after_frame": 141,
+            "gap_frames": 7,
+            "distance_px": 60.2,
+            "before_bbox": [
+                350.6,
+                4.31,
+                385.61,
+                94.61
+            ],
+            "after_bbox": [
+                397.74,
+                3.68,
+                458.64,
+                101.56
+            ],
+            "before_confidence": 0.147,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.5
+        },
+        {
+            "source": "proxy",
+            "old_id": 22,
+            "new_id": 37,
+            "before_frame": 144,
+            "after_frame": 156,
+            "gap_frames": 12,
+            "distance_px": 196.1,
+            "before_bbox": [
+                922.89,
+                218.99,
+                1010.72,
+                439.75
+            ],
+            "after_bbox": [
+                794.94,
+                107.95,
+                870.0300000000001,
+                265.01
+            ],
+            "before_confidence": 0.56,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": false,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.5
+        },
+        {
+            "source": "proxy",
+            "old_id": 4,
+            "new_id": 40,
+            "before_frame": 119,
+            "after_frame": 157,
+            "gap_frames": 38,
+            "distance_px": 91.1,
+            "before_bbox": [
+                216.05,
+                105.26,
+                334.43,
+                282.77
+            ],
+            "after_bbox": [
+                320.26,
+                70.76,
+                369.78999999999996,
+                200.26999999999998
+            ],
+            "before_confidence": 0.539,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": false,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.98
+        },
+        {
+            "source": "proxy",
+            "old_id": 31,
+            "new_id": 55,
+            "before_frame": 254,
+            "after_frame": 277,
+            "gap_frames": 23,
+            "distance_px": 156.1,
+            "before_bbox": [
+                894.03,
+                176.47,
+                990.89,
+                392.48
+            ],
+            "after_bbox": [
+                744.12,
+                144.52,
+                844.38,
+                326.28
+            ],
+            "before_confidence": 0.345,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.48
+        },
+        {
+            "source": "proxy",
+            "old_id": 11,
+            "new_id": 61,
+            "before_frame": 276,
+            "after_frame": 310,
+            "gap_frames": 34,
+            "distance_px": 66.4,
+            "before_bbox": [
+                189.13,
+                131.22,
+                225.45999999999998,
+                207.28
+            ],
+            "after_bbox": [
+                211.72,
+                80.78,
+                280.59000000000003,
+                149.97
+            ],
+            "before_confidence": 0.144,
+            "cause": "weak_detection",
+            "flags": {
+                "occlusion": false,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.26
+        },
+        {
+            "source": "proxy",
+            "old_id": 40,
+            "new_id": 65,
+            "before_frame": 310,
+            "after_frame": 318,
+            "gap_frames": 8,
+            "distance_px": 41.3,
+            "before_bbox": [
+                198.04,
+                132.63,
+                234.73,
+                243.16
+            ],
+            "after_bbox": [
+                194.3,
+                126.23,
+                320.77,
+                255.76
+            ],
+            "before_confidence": 0.104,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.49
+        },
+        {
+            "source": "proxy",
+            "old_id": 65,
+            "new_id": 71,
+            "before_frame": 357,
+            "after_frame": 364,
+            "gap_frames": 7,
+            "distance_px": 76.1,
+            "before_bbox": [
+                279.56,
+                49.66,
+                327.73,
+                224.57999999999998
+            ],
+            "after_bbox": [
+                180.14,
+                77.98,
+                275.49,
+                208.18
+            ],
+            "before_confidence": 0.233,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.87
+        },
+        {
+            "source": "proxy",
+            "old_id": 14,
+            "new_id": 74,
+            "before_frame": 421,
+            "after_frame": 423,
+            "gap_frames": 2,
+            "distance_px": 55.9,
+            "before_bbox": [
+                712.83,
+                58.19,
+                857.2,
+                270.56
+            ],
+            "after_bbox": [
+                805.54,
+                119.59,
+                855.4499999999999,
+                274.11
+            ],
+            "before_confidence": 0.33,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.54
+        },
+        {
+            "source": "proxy",
+            "old_id": 72,
+            "new_id": 79,
+            "before_frame": 420,
+            "after_frame": 453,
+            "gap_frames": 33,
+            "distance_px": 72.2,
+            "before_bbox": [
+                726.92,
+                55.51,
+                763.5999999999999,
+                139.03
+            ],
+            "after_bbox": [
+                645.65,
+                74.57,
+                704.76,
+                154.69
+            ],
+            "before_confidence": 0.379,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.87
+        },
+        {
+            "source": "proxy",
+            "old_id": 76,
+            "new_id": 81,
+            "before_frame": 437,
+            "after_frame": 485,
+            "gap_frames": 48,
+            "distance_px": 39.9,
+            "before_bbox": [
+                79.76,
+                143.69,
+                159.32,
+                281.82
+            ],
+            "after_bbox": [
+                76.66,
+                151.58,
+                170.94,
+                353.19000000000005
+            ],
+            "before_confidence": 0.536,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": false,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.97
+        },
+        {
+            "source": "proxy",
+            "old_id": 41,
+            "new_id": 85,
+            "before_frame": 454,
+            "after_frame": 498,
+            "gap_frames": 44,
+            "distance_px": 37.7,
+            "before_bbox": [
+                618.22,
+                51.92,
+                674.14,
+                150.06
+            ],
+            "after_bbox": [
+                636.02,
+                57.15,
+                731.37,
+                137.84
+            ],
+            "before_confidence": 0.298,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.43
+        },
+        {
+            "source": "proxy",
+            "old_id": 81,
+            "new_id": 92,
+            "before_frame": 559,
+            "after_frame": 573,
+            "gap_frames": 14,
+            "distance_px": 63.7,
+            "before_bbox": [
+                63.59,
+                143.5,
+                146.97,
+                357.78
+            ],
+            "after_bbox": [
+                32.67,
+                170.84,
+                168.26,
+                457.40999999999997
+            ],
+            "before_confidence": 0.774,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": false,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.76
+        },
+        {
+            "source": "proxy",
+            "old_id": 71,
+            "new_id": 95,
+            "before_frame": 577,
+            "after_frame": 588,
+            "gap_frames": 11,
+            "distance_px": 46.6,
+            "before_bbox": [
+                234.46,
+                42.6,
+                289.37,
+                127.9
+            ],
+            "after_bbox": [
+                288.64,
+                56.71,
+                328.34999999999997,
+                115.83
+            ],
+            "before_confidence": 0.746,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": false,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.47
+        },
+        {
+            "source": "proxy",
+            "old_id": 95,
+            "new_id": 98,
+            "before_frame": 674,
+            "after_frame": 675,
+            "gap_frames": 1,
+            "distance_px": 117.0,
+            "before_bbox": [
+                288.15,
+                50.9,
+                335.03999999999996,
+                173.45
+            ],
+            "after_bbox": [
+                200.33,
+                139.67,
+                254.21,
+                246.98999999999998
+            ],
+            "before_confidence": 0.645,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": false,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.43
+        },
+        {
+            "source": "proxy",
+            "old_id": 74,
+            "new_id": 105,
+            "before_frame": 689,
+            "after_frame": 701,
+            "gap_frames": 12,
+            "distance_px": 29.7,
+            "before_bbox": [
+                812.8,
+                82.94,
+                860.53,
+                270.37
+            ],
+            "after_bbox": [
+                778.45,
+                120.26,
+                851.82,
+                274.07
+            ],
+            "before_confidence": 0.364,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.75
+        },
+        {
+            "source": "proxy",
+            "old_id": 110,
+            "new_id": 113,
+            "before_frame": 769,
+            "after_frame": 781,
+            "gap_frames": 12,
+            "distance_px": 191.2,
+            "before_bbox": [
+                232.95,
+                45.1,
+                287.06,
+                241.13
+            ],
+            "after_bbox": [
+                357.25,
+                211.49,
+                413.39,
+                363.64
+            ],
+            "before_confidence": 0.103,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.61
+        },
+        {
+            "source": "proxy",
+            "old_id": 106,
+            "new_id": 114,
+            "before_frame": 731,
+            "after_frame": 788,
+            "gap_frames": 57,
+            "distance_px": 65.2,
+            "before_bbox": [
+                667.38,
+                46.26,
+                708.52,
+                138.24
+            ],
+            "after_bbox": [
+                598.19,
+                37.9,
+                649.1600000000001,
+                168.94
+            ],
+            "before_confidence": 0.294,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.61
+        },
+        {
+            "source": "proxy",
+            "old_id": 99,
+            "new_id": 116,
+            "before_frame": 779,
+            "after_frame": 794,
+            "gap_frames": 15,
+            "distance_px": 91.2,
+            "before_bbox": [
+                311.53,
+                30.81,
+                382.05999999999995,
+                175.15
+            ],
+            "after_bbox": [
+                301.38,
+                100.08,
+                414.86,
+                286.91
+            ],
+            "before_confidence": 0.703,
+            "cause": "appearance_or_motion_change",
+            "flags": {
+                "occlusion": false,
+                "small_target": false,
+                "weak_detection": false,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.29
+        },
+        {
+            "source": "proxy",
+            "old_id": 107,
+            "new_id": 118,
+            "before_frame": 799,
+            "after_frame": 806,
+            "gap_frames": 7,
+            "distance_px": 58.4,
+            "before_bbox": [
+                249.5,
+                71.07,
+                335.11,
+                317.22
+            ],
+            "after_bbox": [
+                207.37,
+                79.04,
+                275.1,
+                252.53000000000003
+            ],
+            "before_confidence": 0.832,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": false,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.57
+        },
+        {
+            "source": "proxy",
+            "old_id": 56,
+            "new_id": 137,
+            "before_frame": 1065,
+            "after_frame": 1076,
+            "gap_frames": 11,
+            "distance_px": 46.0,
+            "before_bbox": [
+                280.59,
+                47.65,
+                333.27,
+                114.13999999999999
+            ],
+            "after_bbox": [
+                249.39,
+                60.82,
+                293.25,
+                159.34
+            ],
+            "before_confidence": 0.193,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.63
+        },
+        {
+            "source": "proxy",
+            "old_id": 79,
+            "new_id": 141,
+            "before_frame": 1073,
+            "after_frame": 1135,
+            "gap_frames": 62,
+            "distance_px": 9.0,
+            "before_bbox": [
+                460.53,
+                5.08,
+                490.41999999999996,
+                89.05
+            ],
+            "after_bbox": [
+                460.48,
+                12.63,
+                496.36,
+                98.42999999999999
+            ],
+            "before_confidence": 0.173,
+            "cause": "weak_detection",
+            "flags": {
+                "occlusion": false,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.04
+        },
+        {
+            "source": "proxy",
+            "old_id": 146,
+            "new_id": 148,
+            "before_frame": 1199,
+            "after_frame": 1225,
+            "gap_frames": 26,
+            "distance_px": 38.4,
+            "before_bbox": [
+                461.22,
+                4.39,
+                497.35,
+                107.57000000000001
+            ],
+            "after_bbox": [
+                441.5,
+                43.8,
+                481.07,
+                136.06
+            ],
+            "before_confidence": 0.125,
+            "cause": "weak_detection",
+            "flags": {
+                "occlusion": false,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.23
+        },
+        {
+            "source": "proxy",
+            "old_id": 103,
+            "new_id": 153,
+            "before_frame": 1238,
+            "after_frame": 1251,
+            "gap_frames": 13,
+            "distance_px": 38.5,
+            "before_bbox": [
+                498.0,
+                4.32,
+                562.36,
+                99.68
+            ],
+            "after_bbox": [
+                475.97,
+                12.86,
+                507.43,
+                92.01
+            ],
+            "before_confidence": 0.334,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.99
+        },
+        {
+            "source": "proxy",
+            "old_id": 104,
+            "new_id": 156,
+            "before_frame": 1241,
+            "after_frame": 1255,
+            "gap_frames": 14,
+            "distance_px": 104.4,
+            "before_bbox": [
+                278.36,
+                37.14,
+                342.24,
+                150.81
+            ],
+            "after_bbox": [
+                203.72,
+                100.0,
+                255.19,
+                220.06
+            ],
+            "before_confidence": 0.101,
+            "cause": "occlusion",
+            "flags": {
+                "occlusion": true,
+                "small_target": false,
+                "weak_detection": true,
+                "long_gap": false
+            },
+            "max_covered_by_other": 0.75
+        }
+    ]
+}

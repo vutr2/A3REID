@@ -1,0 +1,21 @@
+{
+    "filename": "square.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 14.98,
+    "frame_count": 4494,
+    "duration_sec": 300.03,
+    "size_mb": 253.68,
+    "sha256": "bd8133eff5cc6a649f90bc3a2ff1ca7e2e0dbee356364e05cb65b0880010d5bd",
+    "sampled_frames": [
+        0,
+        642,
+        1284,
+        1926,
+        2567,
+        3209,
+        3851,
+        4493
+    ],
+    "contact_sheet": "square_contact_sheet.jpg"
+}

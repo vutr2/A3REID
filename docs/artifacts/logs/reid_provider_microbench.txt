@@ -1,0 +1,10 @@
+ReID ONNX Runtime provider micro-benchmark, 2026-12-14 ~14:40 +07, MacBook Pro M5, onnxruntime 1.32.0
+Model: models/reid/yolo26s-reid.onnx, random input 3x448x448, 3 timed runs after 1 warm-up.
+NOTE: measured while the ablation (scripts/run_experiments.py) was running in the background -> indicative only.
+CoreML provider reported: "number of partitions supported by CoreML: 2 number of nodes in the graph: 195 number of nodes supported by CoreML: 14"
+
+provider                         batch  ms/crop
+CoreMLExecutionProvider (+CPU)   1      22.43
+CoreMLExecutionProvider (+CPU)   32     34.63
+CPUExecutionProvider             1      10.66
+CPUExecutionProvider             32     20.27

@@ -1,0 +1,14 @@
+name: e4_botsort_reid
+seed: 0
+device: auto
+detector:
+  model: models/detection/yolo26s.pt
+  confidence: 0.1
+  iou_threshold: 0.7
+  imgsz: 1280
+  classes:
+  - 0
+tracker:
+  config: configs/trackers/botsort_reid.yaml
+  overrides: {}
+description: BoT-SORT + YOLO26s-reid appearance embedding

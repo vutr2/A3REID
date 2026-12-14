@@ -1,0 +1,34 @@
+[
+    {
+        "experiment": "t5_botsort_no_reid",
+        "description": "t4 settings with BoT-SORT motion model (GMC), still no ReID",
+        "video": "cctv3",
+        "frames": 1283,
+        "num_ids": 89,
+        "ids_per_min": 54.48,
+        "boxes_per_frame": 12.779,
+        "track_length_sec_median": 7.94,
+        "short_tracks": 13,
+        "interior_births_per_min": 37.34,
+        "fps_end_to_end": 21.08,
+        "latency_p95_ms": 59.05,
+        "gpu_util_percent_mean": 75.8,
+        "rss_mb_peak": 473.7
+    },
+    {
+        "experiment": "t6_reid_strict",
+        "description": "t3 with a stricter appearance match (cosine distance <= 0.2 instead of 0.4)",
+        "video": "cctv3",
+        "frames": 1283,
+        "num_ids": 94,
+        "ids_per_min": 57.54,
+        "boxes_per_frame": 12.881,
+        "track_length_sec_median": 6.49,
+        "short_tracks": 16,
+        "interior_births_per_min": 40.4,
+        "fps_end_to_end": 3.67,
+        "latency_p95_ms": 509.13,
+        "gpu_util_percent_mean": 62.6,
+        "rss_mb_peak": 467.5
+    }
+]

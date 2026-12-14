@@ -1,0 +1,76 @@
+{
+    "created_at": "2026-12-14T07:56:57+00:00",
+    "device": "mps",
+    "system": {
+        "os": "Darwin 27.2.0 (macOS-27.2.1-arm64-arm-64bit-Mach-O)",
+        "machine": "Mac17,2",
+        "macos_version": "27.2.1",
+        "cpu": "Apple M5",
+        "cpu_cores_physical": 10,
+        "cpu_cores_logical": 10,
+        "ram_gb": 16.0,
+        "gpu": {
+            "name": "Apple M5 integrated GPU, 10 cores (Metal / MPS)",
+            "memory_gb": "shared with system RAM",
+            "cuda_version": null,
+            "driver_version": "Metal (macOS 27.2.1)"
+        },
+        "python": "3.14.4",
+        "packages": {
+            "torch": "2.15.0",
+            "torchvision": "0.29.2",
+            "ultralytics": "8.4.231",
+            "opencv-python": "5.1.0.95",
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "onnxruntime": "1.32.0",
+            "lap": "0.5.14"
+        }
+    },
+    "rows": [
+        {
+            "video": "cctv3",
+            "detector": "yolo11n_640",
+            "frames": 5,
+            "latency_ms_mean": 56.48,
+            "latency_ms_p95": 183.86,
+            "boxes_per_frame@0.1": 16.4,
+            "boxes_per_frame@0.25": 11.2,
+            "boxes_per_frame@0.5": 6.4,
+            "box_height_px_median@0.25": 214.4
+        },
+        {
+            "video": "cctv3",
+            "detector": "yolo26n_640",
+            "frames": 5,
+            "latency_ms_mean": 19.51,
+            "latency_ms_p95": 28.09,
+            "boxes_per_frame@0.1": 17.4,
+            "boxes_per_frame@0.25": 10.6,
+            "boxes_per_frame@0.5": 5.6,
+            "box_height_px_median@0.25": 190.2
+        },
+        {
+            "video": "cctv3",
+            "detector": "yolo26s_640",
+            "frames": 5,
+            "latency_ms_mean": 40.53,
+            "latency_ms_p95": 87.39,
+            "boxes_per_frame@0.1": 17.2,
+            "boxes_per_frame@0.25": 13.4,
+            "boxes_per_frame@0.5": 9.0,
+            "box_height_px_median@0.25": 169.9
+        },
+        {
+            "video": "cctv3",
+            "detector": "yolo26s_1280",
+            "frames": 5,
+            "latency_ms_mean": 42.14,
+            "latency_ms_p95": 51.5,
+            "boxes_per_frame@0.1": 16.6,
+            "boxes_per_frame@0.25": 13.8,
+            "boxes_per_frame@0.5": 11.6,
+            "box_height_px_median@0.25": 161.0
+        }
+    ]
+}

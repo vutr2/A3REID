@@ -1,0 +1,19 @@
+name: t6_reid_strict
+seed: 0
+device: auto
+detector:
+  model: models/detection/yolo26s.pt
+  confidence: 0.1
+  iou_threshold: 0.7
+  imgsz: 1280
+  classes:
+  - 0
+tracker:
+  config: configs/trackers/botsort_reid.yaml
+  overrides:
+    proximity_thresh: 0.2
+    track_buffer: 90
+    new_track_thresh: 0.5
+    appearance_thresh: 0.9
+description: t3 with a stricter appearance match (cosine distance <= 0.2 instead of
+  0.4)

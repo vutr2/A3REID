@@ -1,0 +1,23 @@
+Running t0_reid_default on cctv3
+Loading /Users/TrungVu/code/A3_Person_ReID/models/reid/yolo26s-reid.onnx for ONNX Runtime inference...
+2026-12-14 14:52:11.466 Python[34501:1701574] 2026-12-14 14:52:11.466019 [W:onnxruntime:, coreml_execution_provider.cc:141 GetCapability] CoreMLExecutionProvider::GetCapability, number of partitions supported by CoreML: 2 number of nodes in the graph: 195 number of nodes supported by CoreML: 14
+Using ONNX Runtime 1.32.0 with CoreMLExecutionProvider
+  ids=226  interior_births/min=110.19  fps=5.56  idf1=n/a (no GT)
+Running t1_proximity_02 on cctv3
+Loading /Users/TrungVu/code/A3_Person_ReID/models/reid/yolo26s-reid.onnx for ONNX Runtime inference...
+2026-12-14 14:56:06.041 Python[34501:1701574] 2026-12-14 14:56:06.041023 [W:onnxruntime:, coreml_execution_provider.cc:141 GetCapability] CoreMLExecutionProvider::GetCapability, number of partitions supported by CoreML: 2 number of nodes in the graph: 195 number of nodes supported by CoreML: 14
+Using ONNX Runtime 1.32.0 with CoreMLExecutionProvider
+  ids=208  interior_births/min=99.17  fps=2.87  idf1=n/a (no GT)
+Running t2_proximity_02_buffer_90 on cctv3
+Loading /Users/TrungVu/code/A3_Person_ReID/models/reid/yolo26s-reid.onnx for ONNX Runtime inference...
+2026-12-14 15:03:32.686 Python[34501:1701574] 2026-12-14 15:03:32.686389 [W:onnxruntime:, coreml_execution_provider.cc:141 GetCapability] CoreMLExecutionProvider::GetCapability, number of partitions supported by CoreML: 2 number of nodes in the graph: 195 number of nodes supported by CoreML: 14
+Using ONNX Runtime 1.32.0 with CoreMLExecutionProvider
+  ids=196  interior_births/min=92.44  fps=2.91  idf1=n/a (no GT)
+Running t3_new_track_05 on cctv3
+Loading /Users/TrungVu/code/A3_Person_ReID/models/reid/yolo26s-reid.onnx for ONNX Runtime inference...
+2026-12-14 15:10:56.228 Python[34501:1701574] 2026-12-14 15:10:56.224727 [W:onnxruntime:, coreml_execution_provider.cc:141 GetCapability] CoreMLExecutionProvider::GetCapability, number of partitions supported by CoreML: 2 number of nodes in the graph: 195 number of nodes supported by CoreML: 14
+Using ONNX Runtime 1.32.0 with CoreMLExecutionProvider
+  ids=96  interior_births/min=41.63  fps=2.83  idf1=n/a (no GT)
+Running t4_bytetrack_same_params on cctv3
+  ids=90  interior_births/min=39.79  fps=22.36  idf1=n/a (no GT)
+Saved summary to: results/tuning/summary.csv

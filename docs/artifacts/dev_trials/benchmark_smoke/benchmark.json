@@ -1,0 +1,93 @@
+{
+    "created_at": "2026-12-14T07:57:06+00:00",
+    "note": "Close other heavy programs while benchmarking; values are mean +- std over repeats.",
+    "system": {
+        "os": "Darwin 27.2.0 (macOS-27.2.1-arm64-arm-64bit-Mach-O)",
+        "machine": "Mac17,2",
+        "macos_version": "27.2.1",
+        "cpu": "Apple M5",
+        "cpu_cores_physical": 10,
+        "cpu_cores_logical": 10,
+        "ram_gb": 16.0,
+        "gpu": {
+            "name": "Apple M5 integrated GPU, 10 cores (Metal / MPS)",
+            "memory_gb": "shared with system RAM",
+            "cuda_version": null,
+            "driver_version": "Metal (macOS 27.2.1)"
+        },
+        "python": "3.14.4",
+        "packages": {
+            "torch": "2.15.0",
+            "torchvision": "0.29.2",
+            "ultralytics": "8.4.231",
+            "opencv-python": "5.1.0.95",
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "onnxruntime": "1.32.0",
+            "lap": "0.5.14"
+        }
+    },
+    "results": [
+        {
+            "config": "baseline",
+            "video": "cctv3",
+            "frames_per_run": 40,
+            "repeats": 2,
+            "fps_end_to_end": {
+                "mean": 42.97,
+                "std": 7.95
+            },
+            "latency_ms": {
+                "preprocess": {
+                    "mean": 0.91,
+                    "std": 0.42
+                },
+                "inference": {
+                    "mean": 9.15,
+                    "std": 0.98
+                },
+                "postprocess": {
+                    "mean": 8.15,
+                    "std": 0.21
+                },
+                "tracking": {
+                    "mean": 2.9,
+                    "std": 1.7
+                },
+                "pipeline": {
+                    "mean": 21.11,
+                    "std": 2.88
+                },
+                "decode": {
+                    "mean": 0.77,
+                    "std": 0.19
+                },
+                "total": {
+                    "mean": 21.88,
+                    "std": 3.06
+                }
+            },
+            "latency_p95_ms": {
+                "mean": 51.09,
+                "std": 2.47
+            },
+            "cpu_percent": {
+                "mean": 52.45,
+                "std": 0.92
+            },
+            "rss_mb_peak": {
+                "mean": 497.25,
+                "std": 65.69
+            },
+            "gpu_backend": "ioreg",
+            "gpu_util_percent": {
+                "mean": 49.65,
+                "std": 3.04
+            },
+            "gpu_memory_mb_peak": {
+                "mean": 3033.55,
+                "std": 20.86
+            }
+        }
+    ]
+}

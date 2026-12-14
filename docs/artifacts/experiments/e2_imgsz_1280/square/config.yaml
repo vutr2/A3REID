@@ -1,0 +1,14 @@
+name: e2_imgsz_1280
+seed: 0
+device: auto
+detector:
+  model: models/detection/yolo26s.pt
+  confidence: 0.1
+  iou_threshold: 0.7
+  imgsz: 1280
+  classes:
+  - 0
+tracker:
+  config: configs/trackers/bytetrack.yaml
+  overrides: {}
+description: input 1280 px for small / distant people
